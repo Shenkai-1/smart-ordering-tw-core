@@ -1,0 +1,25 @@
+html,
+body {
+  background: #fff !important;
+}
+
+body > :not(.invoice-print) {
+  display: none !important;
+}
+
+.invoice-print {
+  min-width: 768px !important;
+  font-size: 15px !important;
+}
+.invoice-print svg {
+  fill: #6d6b77 !important;
+}
+
+.invoice-print * {
+  color: #6d6b77 !important;
+}
+
+.dark-style .invoice-print th {
+  color: #fff !important;
+}
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInZlbmRvci9zY3NzL3BhZ2VzL2FwcC1pbnZvaWNlLXByaW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBTUE7QUFBQTtFQUVFOzs7QUFHRjtFQUNFOzs7QUFHRjtFQUNFO0VBQ0E7O0FBRUE7RUFDRTs7O0FBSUo7RUFDRTs7O0FBS0U7RUFDRSIsImZpbGUiOiJ2ZW5kb3Ivc2Nzcy9wYWdlcy9hcHAtaW52b2ljZS1wcmludC5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIvLyAqIEludm9pY2UgUHJpbnRcbi8vICoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKipcblxuQGltcG9ydCAnLi4vX2Jvb3RzdHJhcC1leHRlbmRlZC9pbmNsdWRlJztcbkBpbXBvcnQgJy4uL19jdXN0b20tdmFyaWFibGVzL3BhZ2VzJztcblxuaHRtbCxcbmJvZHkge1xuICBiYWNrZ3JvdW5kOiAkd2hpdGUgIWltcG9ydGFudDtcbn1cblxuYm9keSA+IDpub3QoLmludm9pY2UtcHJpbnQpIHtcbiAgZGlzcGxheTogbm9uZSAhaW1wb3J0YW50O1xufVxuXG4uaW52b2ljZS1wcmludCB7XG4gIG1pbi13aWR0aDogNzY4cHggIWltcG9ydGFudDtcbiAgZm9udC1zaXplOiAxNXB4ICFpbXBvcnRhbnQ7XG5cbiAgc3ZnIHtcbiAgICBmaWxsOiAkYm9keS1jb2xvciAhaW1wb3J0YW50O1xuICB9XG59XG5cbi5pbnZvaWNlLXByaW50ICoge1xuICBjb2xvcjogJGJvZHktY29sb3IgIWltcG9ydGFudDtcbn1cblxuQGlmICRlbmFibGUtZGFyay1zdHlsZSB7XG4gIC5kYXJrLXN0eWxlIHtcbiAgICAuaW52b2ljZS1wcmludCB0aCB7XG4gICAgICBjb2xvcjogJHdoaXRlICFpbXBvcnRhbnQ7XG4gICAgfVxuICB9XG59XG4iXX0= */

@@ -1,0 +1,30 @@
+.misc-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 3rem);
+  text-align: center;
+}
+
+.misc-bg-wrapper {
+  position: relative;
+}
+.misc-bg-wrapper img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: -1;
+}
+
+@media (max-width: 1499.98px) {
+  .misc-bg-wrapper img {
+    height: 250px;
+  }
+  .misc-under-maintenance-bg-wrapper img {
+    height: 270px !important;
+  }
+}
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInZlbmRvci9zY3NzL3BhZ2VzL3BhZ2UtbWlzYy5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUtBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOzs7QUFHRjtFQUNFOztBQUNBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOzs7QUFLSjtFQUVFO0lBQ0U7O0VBR0Y7SUFDRSIsImZpbGUiOiJ2ZW5kb3Ivc2Nzcy9wYWdlcy9wYWdlLW1pc2MuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLy8gKiBNaXNjZWxsYW5lb3VzXG4vLyAqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqXG5cbkBpbXBvcnQgJy4uL19ib290c3RyYXAtZXh0ZW5kZWQvaW5jbHVkZSc7XG5cbi5taXNjLXdyYXBwZXIge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgbWluLWhlaWdodDogY2FsYygxMDB2aCAtIDEuNXJlbSAqIDIpO1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG59XG4vLyBNaXNjIEltYWdlIFdyYXBwZXJcbi5taXNjLWJnLXdyYXBwZXIge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIGltZyB7XG4gICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgIGJvdHRvbTogMDtcbiAgICBsZWZ0OiAwO1xuICAgIHJpZ2h0OiAwO1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIHotaW5kZXg6IC0xO1xuICB9XG59XG5cbi8vIG1lZGlhIHF1ZXJ5IGZvciB3aWR0aFxuQG1lZGlhIChtYXgtd2lkdGg6IDE0OTkuOThweCkge1xuICAvLyBBbGwgTWlzYyBQYWdlc1xuICAubWlzYy1iZy13cmFwcGVyIGltZyB7XG4gICAgaGVpZ2h0OiAyNTBweDtcbiAgfVxuICAvLyBVbmRlciBNYWludGVuYW5jZVxuICAubWlzYy11bmRlci1tYWludGVuYW5jZS1iZy13cmFwcGVyIGltZyB7XG4gICAgaGVpZ2h0OiAyNzBweCAhaW1wb3J0YW50O1xuICB9XG59XG4iXX0= */

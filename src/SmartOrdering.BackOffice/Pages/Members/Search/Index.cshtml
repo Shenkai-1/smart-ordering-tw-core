@@ -1,0 +1,143 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Members.Search.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+	PageLayout.Content.Title = L["Member"].Value;
+	PageLayout.Content.BreadCrumb.Add(L["Menu:Members"].Value);
+	PageLayout.Content.MenuItemName = BackOfficeMenus.Members_Search;
+	var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+	<abp-style-bundle name="@bundleName-vendor">
+		<abp-style src="/Pages/Members/Search/Index.css" />
+	</abp-style-bundle>
+}
+
+@section PageScripts {
+	<abp-script-bundle name="@bundleName">
+		<abp-script src="/client-proxies/app-proxy.js" />
+		<abp-script src="/Pages/Members/Search/Index.js" />
+	</abp-script-bundle>
+}
+
+<div class="app-member">
+	<!-- Member List Table -->
+	<div class="card">
+		<div class="card-datatable table-responsive">
+			<table class="datatables-member-list table border-top">
+				<thead>
+					<tr>
+						<th></th>
+						<th></th>
+						<th>@L["Name"]</th>
+						<th>@L["Id"]</th>
+						<th>@L["Gender"]</th>
+						<th>@L["HasImage"]</th>
+						<th>@L["Balance"]</th>
+						<th>@L["Status"]</th>
+						<th>@L["CreationTime"]</th>
+						<th>@L["LastModificationTime"]</th>
+						<th class="text-lg-center">@L["Actions"]</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+	</div>
+	<!-- Offcanvas to add new object -->
+	<div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppMemberList"
+		 aria-labelledby="offcanvasAppMemberListLabel">
+		<!-- Offcanvas Header -->
+		<div class="offcanvas-header py-6">
+			<h5 id="offcanvasAppMemberListLabel" class="offcanvas-title">@L["Add"] @L["Member"]</h5>
+			<button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<!-- Offcanvas Body -->
+		<div class="offcanvas-body border-top">
+			<form class="pt-0" id="appMemberListForm" onsubmit="return true">
+				<input type="hidden" id="member-id" name="id" />
+				<input type="hidden" id="member-concurrency-stamp" name="concurrencyStamp" />
+				@* <!-- Begin Code --> *@
+				@* <div class="mb-6"> *@
+				@* 	<label class="form-label" for="member-Code">@L["Code"]</label> *@
+				@* 	<!-- Render the input type based on the field type --> *@
+				@* 	<!-- TODO:Code -> memberCode --> *@
+				@* *@
+				@* 	<input type="text" class="form-control" id="member-Code" placeholder="@L["Enter"] @L["Code"]" *@
+				@* 		   name="memberCode" aria-label="Code"> *@
+				@* *@
+				@* </div> *@
+				@* <!-- End Code --> *@
+				<!-- Begin Name -->
+				<div class="mb-6">
+					<label class="form-label" for="member-Name">@L["Name"]</label>
+					<!-- Render the input type based on the field type -->
+					<!--TODO: Open field Name-->
+
+					<input type="text" class="form-control" id="member-Name" placeholder="@L["Enter"] @L["Name"]"
+						   name="memberName" aria-label="Name">
+
+				</div>
+				<!-- End Name -->
+				<!-- Begin Gender -->
+				<div class="mb-6">
+					<!-- TODO:Gender -> memberGender -->
+
+					<label class="form-label" for="member-Gender">@L["Gender"]</label>
+					<!-- Render the input type based on the field type -->
+
+					<select class="form-select select2" id="member-Gender" name="memberGender" aria-label="Gender">
+						<option value="" disabled selected>@L["Select"] @L["Gender"]</option>
+						<option value="0">@L["Male"]</option>
+						<option value="1">@L["Female"]</option>
+						<option value="2">@L["Unknown"]</option>
+					</select>
+
+				</div>
+				<!-- End Gender -->
+				<!-- Begin Phone -->
+				<div class="mb-6">
+					<label class="form-label" for="member-Phone">@L["Phone"]</label>
+					<!-- Render the input type based on the field type -->
+					<!-- TODO:Phone -> memberPhone -->
+					<input type="text" class="form-control" id="member-Phone" placeholder="@L["Enter"] @L["Phone"]"
+						   name="memberPhone" aria-label="Phone">
+				
+				</div>
+				<!-- End Phone -->
+				<!-- Begin Status -->
+				<div class="mb-6">
+					<label class="form-label" for="member-Status">@L["Status"]</label>
+					<!-- Render the input type based on the field type -->
+					<!-- TODO:Status -> memberStatus -->
+
+					<select class="form-select select2" id="member-Status" name="memberStatus" aria-label="Status">
+						<option value="" disabled selected>@L["Select"] @L["Status"]</option>
+						<option value="1">@L["Active"]</option>
+						<option value="0">@L["Inactive"]</option>
+					</select>
+
+				</div>
+				<!-- End Status -->
+				<!-- Submit and reset -->
+				<div class="mb-6">
+					<button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+					<button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

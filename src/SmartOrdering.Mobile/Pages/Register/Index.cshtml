@@ -1,0 +1,127 @@
+@page
+@model SmartOrdering.Mobile.Pages.Register.Index
+
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+            <!-- Register Card -->
+            <div class="card bg-white">
+                <div class="card-body">
+                    <!-- Logo -->
+                    <div class="app-brand justify-content-center mb-6">
+                        <a href="/" class="app-brand-link">
+                            <img src="/assets/img/branding/haha-logo.png" alt="Logo" width="164" class="border-none rounded-4 shadow" />
+                        </a>
+                    </div>
+                    <!-- /Logo -->
+                    <h4 class="mb-1">Register new member</h4>
+                    <p class="mb-6">Please fill in the form to create a new account</p>
+                    
+                    <form id="formRegister" class="mb-6">
+                        <div class="mb-6">
+                            <label for="email" class="form-label">ID / Phone number</label>
+                            <input type="text" class="form-control" id="phone" 
+                                   required 
+                                   name="Phone" placeholder="Enter your phone"
+                                   autofocus>
+                        </div>
+                        <div class="mb-6">
+                            <label for="name" class="form-label">Name</label>
+                            <input
+                                required
+                                type="text" class="form-control" id="name" name="Name" placeholder="Enter your name" >
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="text" class="form-control" id="email" name="Email" placeholder="Enter your email">
+                        </div>    
+                        
+                        <div class="mb-6">
+                            <label for="email" class="form-label">Gender</label>
+                            <select class="form-select" id="gender" name="Gender">
+                                <option value="2" disabled selected>Select gender</option>
+                                <option value="0">Male</option>
+                                <option value="1">Female</option>
+                            </select>
+                        </div>     
+                        
+                        <div class="mb-6 form-password-toggle">
+                            <label class="form-label" for="password">Passcode</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password" id="password"
+                                       inputmode="numeric" pattern="[0-9]*"
+                                       class="form-control" name="Passcode"  
+                                       required
+                                       placeholder="Enter passcode" 
+                                       aria-describedby="password" />
+                                <span class="input-group-text cursor-pointer"><i class="ti ti-eye-off"></i></span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary d-grid w-100" id="btnSignUp">
+                            Sign up
+                        </button>
+                    </form>
+
+                    <p class="text-danger">@Model.ErrorMessage</p>
+
+                    <p class="text-center">
+                        <span>Already have an account?</span>
+                        <a href="/Login">
+                            <span>Sign in instead</span>
+                        </a>
+                    </p>
+
+                    @* <div class="divider my-6"> *@
+                    @*     <div class="divider-text">or</div> *@
+                    @* </div> *@
+                    @* *@
+                    @* <div class="d-flex justify-content-center"> *@
+                    @*     <a href="javascript:;" class="btn btn-sm btn-icon rounded-pill btn-text-facebook me-1_5"> *@
+                    @*         <i class="tf-icons ti ti-brand-facebook-filled"></i> *@
+                    @*     </a> *@
+                    @* *@
+                    @*     <a href="javascript:;" class="btn btn-sm btn-icon rounded-pill btn-text-twitter me-1_5"> *@
+                    @*         <i class="tf-icons ti ti-brand-twitter-filled"></i> *@
+                    @*     </a> *@
+                    @* *@
+                    @*     <a href="javascript:;" class="btn btn-sm btn-icon rounded-pill btn-text-github me-1_5"> *@
+                    @*         <i class="tf-icons ti ti-brand-github-filled"></i> *@
+                    @*     </a> *@
+                    @* *@
+                    @*     <a href="javascript:;" class="btn btn-sm btn-icon rounded-pill btn-text-google-plus"> *@
+                    @*         <i class="tf-icons ti ti-brand-google-filled"></i> *@
+                    @*     </a> *@
+                    @* </div> *@
+                </div>
+            </div>
+            <!-- Register Card -->
+        </div>
+    </div>
+</div>
+
+
+@section PageScripts
+{
+    <abp-script-bundle name="register-page-vendor">
+        <abp-script src="/assets/vendor/libs/moment/moment.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></abp-script>
+        @* <abp-script src="/assets/vendor/libs/select2/select2.dist.js"></abp-script> *@
+        <abp-script src="/assets/vendor/libs/@@form-validation/popular.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/@@form-validation/bootstrap5.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/@@form-validation/auto-focus.dist.js"></abp-script>
+        <abp-script src="/js/register.js"></abp-script>
+    </abp-script-bundle>
+}        
+
+
+@section PageStyles {
+    <abp-style-bundle name="register-page-vendor">
+        <abp-style src="/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/@@form-validation/form-validation.dist.css"/>
+        <abp-style src="/assets/vendor/libs/quill/typography.dist.css"/>
+    </abp-style-bundle> 
+
+}

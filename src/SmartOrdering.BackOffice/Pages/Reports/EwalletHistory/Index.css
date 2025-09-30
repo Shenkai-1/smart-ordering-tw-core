@@ -1,0 +1,57 @@
+/**
+ * This file is used to provide the styles for the Index page of the Categories component.
+ * The styles are scoped to the Index page of the Categories component.
+ */
+
+body {
+    /*background-color: #f8f9fa;*/
+}
+
+/* Add your own styles here */
+
+/* Style for the container */
+/* Style for the container */
+.custom-select2 {
+    position: relative;
+    width: 100%;
+}
+
+    /* Input for searching */
+    .custom-select2 input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    /* Dropdown menu */
+    .custom-select2 .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border: 1px solid #ccc;
+        border-top: none;
+        background: #fff;
+        max-height: 200px;
+        overflow-y: auto;
+        display: none;
+        z-index: 1000;
+    }
+
+        /* Each dropdown item */
+        .custom-select2 .dropdown .item {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+            .custom-select2 .dropdown .item:hover {
+                background: #f0f0f0;
+            }
+
+    /* Selected item style */
+    .custom-select2 .selected {
+        background: #007bff;
+        color: #fff;
+    }

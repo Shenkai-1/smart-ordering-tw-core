@@ -1,0 +1,48 @@
+﻿networks:
+  smartordering-network:
+    driver: bridge
+    ipam:
+      driver: default
+    
+    #volumes:
+    #      smartordering-db-data:
+    #        driver: local
+
+services:
+  smartordering-db:
+    image: mcr.microsoft.com/azure-sql-edge
+    cap_add: [ 'SYS_PTRACE' ]
+    restart: always
+    ports:
+      - "1433:1433"
+    environment:
+      MSSQL_SA_PASSWORD: "MyPass@word"
+      ACCEPT_EULA: "Y"
+    networks:
+      - smartordering-network
+    volumes:
+      - /Users/lxmanh/docker/mssql/data:/var/opt/mssql
+  
+  smartordering-api:
+    image: smartordering.httpapi.host:dev
+    build:
+      context: .
+      dockerfile: src/SmartOrdering.HttpApi.Host/Dockerfile
+    ports:
+      - "7282:8080"
+    environment:
+      ConnectionStrings__Default: "Server=smartordering-db;Database=SmartOrdering;User Id=sa;Password=MyPass@word;TrustServerCertificate=True"
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      AuthServer__Authority: "http://localhost:7282"
+      AuthServer__RequireHttpsMetadata: false
+      AuthServer__CertificatePassPhrase: "ba7531b8-972e-46b3-a3a2-053d100db831"
+      AuthServer__Audience: "SmartOrdering"
+      AuthServer__SwaggerClientId: "SmartOrdering_Swagger"
+      AuthServer__SwaggerClientSecret: "1q2w3e*"
+      App__SelfUrl: "http://localhost:7282"
+      App__CorsOrigins: "http//localhost:44306"
+      App__BackOfficeUrl: "http://localhost:7282/swagger/"
+    networks:
+      - smartordering-network
+      

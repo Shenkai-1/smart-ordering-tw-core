@@ -1,0 +1,262 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Inventory.Products.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+PageLayout.Content.Title = L["Product"].Value;
+PageLayout.Content.BreadCrumb.Add(L["Menu:Products"].Value);
+PageLayout.Content.MenuItemName = BackOfficeMenus.Inventory_Products;
+var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+<abp-style-bundle name="@bundleName-vendor">
+    <abp-style src="/Pages/Inventory/Products/Index.css" />
+</abp-style-bundle>
+}
+
+@section PageScripts {
+<abp-script-bundle name="@bundleName">
+    <abp-script src="/client-proxies/app-proxy.js" />
+    <abp-script src="/Pages/Inventory/Products/Index.js" />
+</abp-script-bundle>
+}
+
+<div class="app-product">
+    <!-- Product List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-product-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>@L["Name"]</th>
+                    <th>@L["Category"]</th>
+                    <th class="text-end">@L["Price"]</th>
+                    <th class="text-center">@L["OutOfStock"]</th>
+                    <th>@L["Status"]</th>
+                    @* <th>@L["CreationTime"]</th> *@
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppProductList"
+         aria-labelledby="offcanvasAppProductListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppProductListLabel" class="offcanvas-title">@L["Add"] @L["Product"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appProductListForm" onsubmit="return true">
+                <input type="hidden" id="product-id" name="id" />
+                <input type="hidden" id="product-concurrency-stamp" name="concurrencyStamp" />
+                <!-- Begin Category -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-Category">@L["Category"]</label>
+                    <select class="form-control" id="product-Category"
+                            placeholder="@L["Enter"] @L["Category"]"
+                            name="productCategory" aria-label="Category">
+                        <option value="" disabled selected>@L["Select"] @L["Category"]</option>
+                    </select>
+                </div>
+                <!-- End Category -->
+                <!-- Begin Name -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-Name">@L["Name"]</label>
+                    <input type="text" class="form-control" id="product-Name" placeholder="@L["Enter"] @L["Name"]"
+                           name="productName" aria-label="Name">
+                </div>
+                <!-- End Name -->
+
+                <!-- Begin Price -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-Price">@L["Price"]</label>
+                    <input type="number" class="form-control" id="product-Price" placeholder="@L["Enter"] @L["Price"]"
+                           name="productPrice" aria-label="Price">
+                </div>
+                <!-- End Price -->
+
+                <!-- Begin Currency -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-Currency">@L["Currency"]</label>
+                    <select class="form-select select2" id="product-Currency" name="productCurrency"
+                            aria-label="Currency">
+                        <option value="" disabled>@L["Select"] @L["Currency"]</option>
+                        <option value="0" selected>@L["NTD"]</option>
+                        <option value="1">@L["USD"]</option>
+                    </select>
+
+                </div>
+                <!-- End Currency -->
+
+                <!-- Begin Status -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-Status">@L["Status"]</label>
+                    <select class="form-select select2" id="product-Status" name="productStatus" aria-label="Status">
+                        <option value="" disabled>@L["Select"] @L["Status"]</option>
+                        <option value="1" selected>@L["Active"]</option>
+                        <option value="0">@L["Inactive"]</option>
+                    </select>
+
+                </div>
+                <!-- End Status -->
+                <!-- Image -->
+                <div class="mb-6">
+                    <label class="form-label" for="product-current-image">@L["Image"]</label>
+                    <img id="product-current-image" class="img-thumbnail mb-3 product-current-image d-none" src=""
+                         style="max-height: 128px; width: auto;"
+                         onerror="if (this.src !== '/images/misc/no-image-128.png') this.src='/images/misc/no-image-128.png';"
+                         alt="product image" />
+                    <input class="form-control" type="file" id="product-image"
+                           accept="image/*"
+                           name="productImage" aria-label="product image">
+                </div>
+                <!-- Submit and reset -->
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="productMaterialModal" tabindex="-1" role="dialog"
+         aria-labelledby="productMaterialModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productMaterialModalLabel">@L["ProductMaterial"]</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="card">
+                        <div class="mb-3">
+                            <button class="addshow btn btn-primary waves-effect waves-light" data-bs-toggle="offcanvas"
+                                    data-bs-target="#offcanvasAppProductMaterialList">@L["AddMaterial"]</button>
+                        </div>
+                        <div class="card-datatable table-responsive">
+                            <table id="product-material-list" class="datatables-productmaterial-list table border-top">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>@L["Material"]</th>
+                                    <th>@L["Quantity"]</th>
+                                    <th>@L["MaterialId"]</th>
+                                    <th class="text-lg-center">@L["Actions"]</th>
+                                </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Close"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppProductMaterialList" *@
+    @*      aria-labelledby="offcanvasAppProductMaterialListLabel"> *@
+    @*     <!-- Offcanvas Header --> *@
+    @*     <div class="offcanvas-header py-6"> *@
+    @*         <h5 id="offcanvasAppProductMaterialListLabel" class="offcanvas-title">@L["Add"] @L["ProductMaterial"]</h5> *@
+    @*         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button> *@
+    @*     </div> *@
+    @*     <!-- Offcanvas Body --> *@
+    @*     <div class="offcanvas-body border-top"> *@
+    @*         <form class="pt-0" id="appProductMaterialListForm" onsubmit="return true"> *@
+    @*             <input type="hidden" id="product-id" name="id" /> *@
+    @*             <input type="hidden" id="productmaterial-id" name="productmaterialId" /> *@
+    @*             <input type="hidden" id="productmaterial-concurrency-stamp" name="concurrencyStamp" /> *@
+    @*             <div class="mb-6"> *@
+    @*                 <label class="form-label" for="productmaterial-Material">@L["Material"]</label> *@
+    @*                 <div class="custom-select2"> *@
+    @*                     <!-- Input for searching and selecting --> *@
+    @*                     <input type="text" placeholder="@L["EnterFreeMaterialNameToSearch"]" *@
+    @*                            id="productmaterial-Material" name="productMaterial"> *@
+    @*                     <div class="dropdown" id="dropdown-Material"> *@
+    @*                         <!-- Options will be dynamically populated --> *@
+    @*                     </div> *@
+    @*                 </div> *@
+    @*             </div> *@
+    @*             <div class="mb-6"> *@
+    @*                 <label class="form-label" for="productmaterial-Quantity">@L["Quantity"]</label> *@
+    @*                 <!-- Render the input type based on the field type --> *@
+    @*                 <input type="number" class="form-control" id="productmaterial-Quantity" *@
+    @*                        placeholder="@L["Enter"] @L["Quantity"]" *@
+    @*                        name="productmaterialQuantity" aria-label="Quantity"> *@
+    @* *@
+    @*             </div> *@
+    @*             <!-- End MaterialId --> *@
+    @*             <!-- Submit and reset --> *@
+    @*             <div class="mb-6"> *@
+    @*                 <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button> *@
+    @*                 <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button> *@
+    @*             </div> *@
+    @*         </form> *@
+    @*     </div> *@
+    @* </div> *@
+</div>
+
+<!-- Add Product Material Modal -->
+<!-- Modal -->
+<div class="modal fade" id="materialModal" tabindex="-1" aria-labelledby="materialModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="materialModalLabel">@L["MaterialOf"]</h5>
+                <!-- Close button to dismiss modal -->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body"  id="materialModalBody">
+                <!-- Form to add material -->
+                <form id="addMaterialForm">
+                    <!-- Material Name input -->
+                    <div class="mb-3">
+                        <label for="materialName" class="form-label">@L["Material"]</label>
+                        <select name="addMaterialFormMaterial" type="text" class="form-control" id="materialName" required>
+                            <option value="" disabled selected>@L["Select"] @L["Material"]</option>
+                        </select>
+                    </div>
+
+                    <!-- Material Quantity input -->
+                    <div class="mb-3">
+                        <label for="materialQuantity" class="form-label">@L["Quantity"]</label>
+                        <input type="number" class="form-control" id="materialQuantity" required 
+                               name="addMaterialFormQuantity"
+                               placeholder="@L["Enter"] @L["Quantity"]" min="1">
+                    </div>
+
+                    <!-- Add Material button -->
+                    <button id="addMaterialButton" type="submit" class="btn btn-primary">@L["Add"]</button>
+                    <button id="resetMaterialButton" type="button" class="btn btn-secondary">@L["Reset"]</button>
+                </form>
+
+                <div id="materialList" class="mt-5 row material-list">
+                    <!-- List items will be dynamically added here -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

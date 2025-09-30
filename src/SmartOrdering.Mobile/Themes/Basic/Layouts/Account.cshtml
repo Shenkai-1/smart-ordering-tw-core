@@ -1,0 +1,95 @@
+﻿@using Microsoft.Extensions.Localization
+@using Microsoft.Extensions.Options
+@using Volo.Abp.AspNetCore.MultiTenancy
+@using Volo.Abp.AspNetCore.Mvc.UI.Components.LayoutHook
+@using Volo.Abp.AspNetCore.Mvc.UI.MultiTenancy.Localization
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Bundling
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Themes.Basic.Components.MainNavbar
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Themes.Basic.Components.PageAlerts
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Themes.Basic.Components.Toolbar.LanguageSwitch
+@using Volo.Abp.AspNetCore.Mvc.UI.Theming
+@using Volo.Abp.AspNetCore.Mvc.UI.Widgets.Components.WidgetScripts
+@using Volo.Abp.AspNetCore.Mvc.UI.Widgets.Components.WidgetStyles
+@using Volo.Abp.MultiTenancy
+@using Volo.Abp.Localization
+@using Volo.Abp.Ui.Branding
+@using Volo.Abp.Ui.LayoutHooks
+@inject IBrandingProvider BrandingProvider
+@inject IOptions<AbpMultiTenancyOptions> MultiTenancyOptions
+@inject ICurrentTenant CurrentTenant
+@inject IStringLocalizer<AbpUiMultiTenancyResource> MultiTenancyStringLocalizer
+@inject ITenantResolveResultAccessor TenantResolveResultAccessor
+
+@{
+    TempData.Keep();
+    Layout = $"/Themes/Basic/Layouts/EmptyAbp.cshtml";
+}               
+
+@section styles
+{
+    <link rel="stylesheet" href="/assets/vendor/css/pages/page-auth.dist.css"/>
+    
+    @await RenderSectionAsync("styles", required: false)
+}     
+
+@section scripts
+{
+    @await RenderSectionAsync("scripts", required: false)
+}
+
+
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner py-6">
+                @if (MultiTenancyOptions.Value.IsEnabled &&
+                     (TenantResolveResultAccessor.Result?.AppliedResolvers?.Contains(CookieTenantResolveContributor.ContributorName) == true ||
+                      TenantResolveResultAccessor.Result?.AppliedResolvers?.Contains(QueryStringTenantResolveContributor.ContributorName) == true))
+                {
+                    <div class="card shadow-sm rounded mb-3">
+                        <div class="card-body px-5">
+                            <div class="row">
+                                <div class="col">
+                            <span style="font-size: .8em;"
+                                  class="text-uppercase text-muted">@MultiTenancyStringLocalizer["Tenant"]</span><br />
+                                    <h6 class="m-0 d-inline-block">
+                                        @if (CurrentTenant.Id == null)
+                                        {
+                                            <span>
+                                                @MultiTenancyStringLocalizer["NotSelected"]
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <strong>@(CurrentTenant.Name ?? CurrentTenant.Id.Value.ToString())</strong>
+                                        }
+                                    </h6>
+                                </div>
+                                <div class="col-auto">
+                                    <a id="AbpTenantSwitchLink" href="javascript:;"
+                                       class="btn btn-sm mt-3 btn-outline-primary">@MultiTenancyStringLocalizer["Switch"]</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <!-- Login -->
+
+            @(await Component.InvokeAsync<PageAlertsViewComponent>())
+            @await Component.InvokeLayoutHookAsync(LayoutHooks.PageContent.First, StandardLayouts.Account)
+            @RenderBody()
+            @await Component.InvokeLayoutHookAsync(LayoutHooks.PageContent.Last, StandardLayouts.Account)
+            <div class="card shadow-sm rounded mt-3">
+                <div class="card-body p-5">      
+                    
+                    @(await Component.InvokeAsync<LanguageSwitchViewComponent>("Dropdown"))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+             
+             
+             

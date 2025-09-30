@@ -1,0 +1,94 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Reports.EwalletHistory.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+	PageLayout.Content.Title = L["EwalletHistory"].Value;
+	PageLayout.Content.BreadCrumb.Add(L["Menu:EwalletHistory"].Value);
+	PageLayout.Content.MenuItemName = BackOfficeMenus.Report_EwalletHistory;
+	var bundleName = GetType().FullName;
+}
+
+
+@section PageStyles {
+	<abp-style-bundle name="@bundleName-vendor">
+		<abp-style src="/Pages/Reports/EwalletHistory/Index.css" />
+	</abp-style-bundle>
+}
+
+@section PageScripts {
+	<abp-script-bundle name="@bundleName">
+		<abp-script src="/client-proxies/app-proxy.js" />
+		<abp-script src="/Pages/Reports/EwalletHistory/Index.js" />
+	</abp-script-bundle>
+}
+
+@* ************** Content ************** *@
+<div class="app-EWalletHistory">
+
+	<div class="row member-list">
+		<!-- member -->
+		<div class="card member-list-card p-sm-12 p-6">
+			<div class="card-body member-preview-header rounded" style="background: #e0e0e0;">
+
+				<div class="row mb-4 justify-content-center">
+					<div class="col-md-4">
+						<label class="form-label" for="ewallet-Name">@L["Name"]</label>
+						<div class="custom-select2">
+							<!-- Input for searching and selecting -->
+							<input type="text" placeholder="@L["PleaseEnterName"]" id="ewallet-EnterName" name="ewalletName">
+							<div class="dropdown" id="dropdown-ewalletName">
+								<!-- Options will be dynamically populated -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+				<div class="card-body px-0">
+					<div class="row">
+						<div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-6 mb-sm-0 mb-6">
+							<h6 data-label="memberCode">@L["MemberCode"]: </h6>
+							<h6 data-label="ewallet-Balance">@L["Balance"]:</h6>
+
+						</div>
+					</div>
+				</div>
+
+				<div class="table-responsive border border-bottom-0 border-top-0 rounded">
+					<table class="datatables-ewallet-report table m-0">
+						<thead>
+							<tr>
+								<th></th>
+
+								<th>@L["Date"]</th>
+								<th>@L["Time"]</th>
+								<th>@L["Amount"]</th>
+								<th>@L["Balance"]</th>
+
+							</tr>
+						</thead>
+						<tfoot>
+							<tr>
+								<th colspan="4" style="text-align:right;font-size:15px">@L["TotalBalance"]:</th>
+								<th style=" font-size:15px"></th>
+
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+	
+		</div>
+
+	</div>
+</div>
+

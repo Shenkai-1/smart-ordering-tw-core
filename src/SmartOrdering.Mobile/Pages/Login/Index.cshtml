@@ -1,0 +1,76 @@
+@page
+@model SmartOrdering.Mobile.Pages.Login.IndexModel;
+
+<div class="container vh-100 d-flex justify-content-center align-items-center  px-10">
+  <div class="login-container- text-center">
+    <div class="logo">
+      <img src="/assets/img/branding/haha-logo.png" alt="Logo" width="164" class="border-none rounded-4 shadow" />
+      <!-- Logo Icon -->
+    </div>
+    <p class="mb-4">Please choose your login method</p>
+
+    <!-- Facial Recognition Button -->
+    <button class="btn btn-primary btn-login btn-face-login h-px-52">
+      <i class="ti ti-face-id me-2"></i> Login via Face Scan
+    </button>
+
+    <!-- PIN Login Button -->
+    <button class="mt-1 btn btn-warning btn-login btn-pin-login h-px-52">
+      <i class="ti ti-key me-2"></i> Login with Passcode
+    </button>
+    
+    <div class="divider my-6">
+        <div class="divider-text">or</div>
+    </div>
+    
+    <!-- Member Registration Button -->
+    <button class="btn mt-4 btn-success btn-login btn-register h-px-52">
+      <i class="ti ti-face-id me-2"></i> Register as a Member
+    </button>
+
+    @* <p class="mt-4 text-muted"> *@
+    @*   <small>By logging in, you agree to our <br/><a class="text-info" href="#">Terms & Conditions</a></small> *@
+    @* </p> *@
+  </div>
+</div>
+
+
+@section PageStyles
+{
+  <style>
+
+    .logo {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .btn-login {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+  </style>
+}
+
+
+@section PageScripts
+{                      
+  <script src="js/app.js"></script>
+  <script type="text/javascript">
+    $(document).ready(function () {
+      const returnUrl = app.returnUrl || '/';
+
+      // handle button click
+      $('.btn-face-login').on('click', function () {
+        window.location.href = '/Login/Face' + (returnUrl ? '?returnUrl=' + returnUrl : '');
+      });
+
+      $('.btn-pin-login').on('click', function () {
+        window.location.href = '/Login/Passcode' + (returnUrl ? '?returnUrl=' + returnUrl : '');
+      });
+      
+      $('.btn-register').on('click', function () {
+        window.location.href = '/Register' + (returnUrl ? '?returnUrl=' + returnUrl : '');
+      });
+    });
+  </script>
+}

@@ -1,0 +1,166 @@
+@page "{culture?}"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Admin.Localization.LocalizationTexts.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["LocalizationText"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:LocalizationTexts"].Value);
+// PageLayout.Content.MenuItemName = BackOfficeMenus.Localization_LocalizationTexts;
+    var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/Pages/Admin/Localization/LocalizationTexts/Index.css" />
+    </abp-style-bundle>
+}
+
+@section PageScripts {
+    <abp-script-bundle name="@bundleName">
+        <abp-script src="/client-proxies/app-proxy.js" />
+        <abp-script src="/Pages/Admin/Localization/LocalizationTexts/Index.js" />
+    </abp-script-bundle>
+}
+
+<div class="app-product">
+    <!-- LocalizationText List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-localizationtext-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>@L["Language"]</th>
+                    <th>@L["Key"]</th>
+                    <th>@L["Value"]</th>
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div> 
+    
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end offcanvas-65" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppLocalizationTextList"
+         aria-labelledby="offcanvasAppLocalizationTextListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppLocalizationTextListLabel" class="offcanvas-title">@L["Add"] @L["LocalizationText"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appLocalizationTextListForm" onsubmit="return true">
+                <input type="hidden" id="LocalizationText-id" name="id" />
+                <input type="hidden" id="LocalizationText-concurrency-stamp" name="concurrencyStamp" />
+
+                <!-- Begin Key -->
+                <div class="mb-6">
+                    <label class="form-label" for="localizationtext-key">@L["Key"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="localizationtext-key"
+                           placeholder="@L["Enter"] @L["Key"]"
+                           name="localizationtextKey" aria-label="Key">
+
+                </div>
+                <!-- End Key -->
+                
+                @if (Model.Languages.Any())
+                {
+                    foreach (var language in Model.Languages)
+                    {
+                        <div class=" row mb-6">
+                        <!-- Begin Language -->
+                        <div class="col-5">
+                            <label class="form-label" for="localizationtext-language-@language.Id">@L["Language"]</label>
+                            <!-- Render the input type based on the field type -->
+
+                            <input type="text" class="form-control bg-light" id="localizationtext-language-@language.Id"
+                                   placeholder="@L["Enter"] @L["Language"]" 
+                                   readonly   
+                                   value="@language.Name"
+                                   name="localizationtextLanguage-@language.Id" aria-label="Language-@language.Id">
+
+                            <input type="hidden" class="form-control" id="localizationtext-languageid-@language.Id"
+                                   placeholder="@L["Enter"] @L["LanguageId"]"
+                                   value="@language.Id"
+                                   name="localizationtextLanguageId-@language.Id" aria-label="LanguageId-@language.Id">
+
+                        </div>
+                        <!-- End Language -->
+
+                        <!-- Begin Value -->
+                        <div class="col-7">
+                            <label class="form-label" for="localizationtext-value-@language.Id">@L["Value"]</label>
+                            <!-- Render the input type based on the field type -->
+
+                            <input type="text" class="form-control" id="localizationtext-value-@language.Id"   
+                                   data-language-id="@language.Id"
+                                   placeholder="@L["Enter"] @L["Value"]"
+                                   name="localizationtextValue-@language.Id" aria-label="Value-@language.Id">
+
+                        </div>
+                        <!-- End Value --> 
+                        </div>
+                        }
+                }
+
+                <!-- TODO: END FIX -->
+
+                <!-- Submit and reset -->   
+                <hr class="my-6">
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppLocalizationTextImport"
+         aria-labelledby="offcanvasAppLocalizationTextImporLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppLocalizationTextImportLabel" class="offcanvas-title">@L["Import"] @L["LocalizationText"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appLocalizationTextImportForm" onsubmit="return true">
+                <div class="mb-6">
+                    <label class="form-label" for="localizationtext-import-file">@L["Key"]</label>
+                    <input type="file" class="form-control" id="localizationtext-import-file"
+                           accept="application/json"
+                           name="File" aria-label="File">
+                </div>  
+                <div class="mb-6">
+                    <label class="form-label">@L["Overwrite"]?</label>
+                     <input class="form-check input-switch" type="checkbox" id="localizationtext-import-overwrite" name="Overwrite"> 
+                </div>
+
+                <!-- Submit and reset -->
+                <hr class="my-6">
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

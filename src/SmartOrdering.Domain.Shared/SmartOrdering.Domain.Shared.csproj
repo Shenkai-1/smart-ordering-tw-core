@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SmartOrdering</RootNamespace>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+    <AssemblyName>SmartOrdering.Domain.Shared</AssemblyName>
+    <OutputType>Library</OutputType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <Version Condition=" '$(VersionSuffix)' != '' ">$(VersionPrefix).1-$(VersionSuffix)</Version>
+    <Version Condition=" '$(VersionSuffix)' == '' ">$(VersionPrefix)</Version>
+    <LangVersion>preview</LangVersion>
+    <TargetFrameworks>netstandard2.0;netstandard2.1</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="SkiaSharp" Version="3.116.1" />
+    <PackageReference Include="Volo.Abp.BackgroundJobs.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.AuditLogging.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.BlobStoring.Database.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.GlobalFeatures" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.IdentityServer.Domain.Shared" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.Identity.Domain.Shared" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="9.0.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Localization\SmartOrdering\*.json" />
+    <Content Remove="Localization\SmartOrdering\*.json" />
+    <EmbeddedResource Include="Localization\BackOffice\*.json" />
+    <Content Remove="Localization\BackOffice\*.json" />
+  </ItemGroup>
+
+</Project>

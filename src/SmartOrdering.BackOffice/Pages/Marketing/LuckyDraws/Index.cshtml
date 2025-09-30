@@ -1,0 +1,220 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Form.DatePicker
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Marketing.LuckyDraws.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["LuckyDraw"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:LuckyDraws"].Value);
+    PageLayout.Content.MenuItemName = BackOfficeMenus.Marketing_LuckyDraw;
+    var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/Pages/Marketing/LuckyDraws/Index.css" />
+    </abp-style-bundle>
+}
+
+@section PageScripts {
+    <abp-script-bundle name="@bundleName">
+        <abp-script src="/client-proxies/app-proxy.js" />
+        <abp-script src="/Pages/Marketing/LuckyDraws/Index.js" />
+    </abp-script-bundle>
+}
+
+<div class="app-luckydraw">
+    <!-- LuckyDraw List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-luckydraw-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>@L["Name"]</th>
+                    <th>@L["WheelSlots"]</th>
+                    <th>@L["MinimumPurchaseAmount"]</th>
+                    <th>@L["StartDate"]</th>
+                    <th>@L["EndDate"]</th>
+                    <th>@L["Status"]</th>
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppLuckyDrawList"
+         aria-labelledby="offcanvasAppLuckyDrawListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppLuckyDrawListLabel" class="offcanvas-title">@L["Add"] @L["LuckyDraw"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appLuckyDrawListForm" onsubmit="return true">
+
+                <input type="hidden" id="luckydraw-id" name="id" />
+                <input type="hidden" id="luckydraw-concurrency-stamp" name="concurrencyStamp" />
+
+                <!-- Loop through the fields to render the form fields -->
+                <div class="row gx-6">
+                    <!-- Begin Name -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="luckydraw-Name">@L["Name"]</label>
+                        <!-- Render the input type based on the field type -->
+
+                        <input type="text" class="form-control" id="luckydraw-Name" placeholder="@L["Enter"] @L["Name"]"
+                               name="luckydrawName" aria-label="Name">
+
+                    </div>
+                    <!-- End Name -->
+
+                    <!-- Begin Status -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="luckydraw-Status">@L["Status"]</label>
+                        <!-- Render the input type based on the field type -->
+
+                        <select class="form-select select2" id="luckydraw-Status" name="luckydrawStatus"
+                                aria-label="Status">
+                            <option value="" disabled>@L["Select"] @L["Status"]</option>
+                            <option value="1" selected>@L["Active"]</option>
+                            <option value="0">@L["Inactive"]</option>
+                        </select>
+
+                    </div>
+                    <!-- End Status -->
+
+
+                    <!-- Begin WheelSlots -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="luckydraw-WheelSlots">@L["WheelSlots"]</label>
+
+                        <select class="form-select select2" id="luckydraw-WheelSlots" name="luckydrawWheelSlots"
+                                aria-label="WheelSlots">
+                            <option value="" disabled selected>@L["Select"] @L["WheelSlots"]</option>
+                            <option value="6">6</option>
+                            <option value="8">8</option>
+                            <option value="10">10</option>
+                        </select>
+
+                    </div>
+                    <!-- End WheelSlots -->
+
+                    <!-- Begin MinimumPurchaseAmount -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"
+                               for="luckydraw-MinimumPurchaseAmount">@L["MinimumPurchaseAmount"]</label>
+                        <!-- Render the input type based on the field type -->
+
+                        <input type="number" class="form-control" id="luckydraw-MinimumPurchaseAmount"
+                               placeholder="@L["Enter"] @L["MinimumPurchaseAmount"]"
+                               name="luckydrawMinimumPurchaseAmount" aria-label="MinimumPurchaseAmount">
+
+                    </div>
+                    <!-- End MinimumPurchaseAmount -->
+
+                    <!-- Begin StartDate -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="luckydraw-StartDate">@L["StartDate"]</label>
+                        <abp-date-picker
+                            placeholder="@L["Enter"] @L["StartDate"]"
+                            time-picker="true"
+                            readonly="true"
+                            today-button-classes="btn-primary"
+                            picker-id="luckydraw-StartDate"
+                            id="luckydraw-StartDate"
+                            name="luckydrawStartDate"
+                            visible-date-format="YYYY-MM-DD HH:mm"
+                            input-date-format="YYYY-MM-DD HH:mm"
+
+                        />
+
+                    </div>
+                    <!-- End StartDate -->
+
+                    <!-- Begin EndDate -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="luckydraw-EndDate">@L["EndDate"]</label>
+                        <abp-date-picker
+                            placeholder="@L["Enter"] @L["EndDate"]"
+                            time-picker="true"
+                            readonly="true"
+                            today-button-classes="btn-primary"
+                            picker-id="luckydraw-EndDate"
+                            id="luckydraw-EndDate"
+                            name="luckydrawEndDate"
+                            visible-date-format="YYYY-MM-DD HH:mm"
+                            input-date-format="YYYY-MM-DD HH:mm"
+
+                        />
+
+                    </div>
+                    <!-- End EndDate -->
+                </div>
+                <hr class="my-3 mx-n4">
+                <h6>@L["Banner"]</h6>
+                <div class="row gx-6">
+                    <!-- MobileBannerImage -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"
+                               for="luckydraw-current-mobile-banner-image">@L["Mobile"] @L["Banner"] @L["Image"]</label>
+                        <img id="luckydraw-current-mobile-banner-image"
+                             class="img-thumbnail mb-3 luckydraw-mobile-banner-image" src=""
+                             style="max-height: 128px; width: auto;"
+                             onerror="if (this.src !== '/images/misc/no-image-128.png') this.src='/images/misc/no-image-128.png';"
+                             alt="luckydraw mobile banner image" />
+                        <input class="form-control" type="file" id="luckydraw-mobile-banner-image"
+                               accept="image/*"
+                               name="luckydrawMobileBannerImage" aria-label="luckydraw mobile banner image">
+                    </div>
+
+                    <!-- KioskBannerImage -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"
+                               for="luckydraw-current-kiosk-banner-image">@L["Kiosk"] @L["Banner"] @L["Image"]</label>
+                        <img id="luckydraw-current-kiosk-banner-image"
+                             class="img-thumbnail mb-3 luckydraw-kiosk-banner-image" src=""
+                             style="max-height: 128px; width: auto;"
+                             onerror="if (this.src !== '/images/misc/no-image-128.png') this.src='/images/misc/no-image-128.png';"
+                             alt="luckydraw kiosk banner image" />
+                        <input class="form-control" type="file" id="luckydraw-kiosk-banner-image"
+                               accept="image/*"
+                               name="luckydrawKioskBannerImage" aria-label="luckydraw kiosk banner image">
+                    </div>
+                </div>
+
+                <hr class="my-3 mx-n4">
+                <h6>@L["Items"]</h6>
+                <div class="row gx-6" id="winning-items-container">
+                    <!-- Slot Item -->
+                    <div class="col-md-6 mb-3"></div>
+                </div>
+
+                <!-- Submit and reset -->
+                <div class="row mt-6">
+                    <div class="mb-6">
+                        <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                        <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

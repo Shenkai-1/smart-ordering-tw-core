@@ -1,0 +1,105 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXLiteTheme": {
+      "version": "4.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.Account": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.Identity": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.TenantManagement": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.0.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.0.1",
+      "isInstalled": true
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "SmartOrdering.Application": {
+      "path": "src/SmartOrdering.Application/SmartOrdering.Application.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.Application.Tests": {
+      "path": "test/SmartOrdering.Application.Tests/SmartOrdering.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.Domain.Shared": {
+      "path": "src/SmartOrdering.Domain.Shared/SmartOrdering.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.Application.Contracts": {
+      "path": "src/SmartOrdering.Application.Contracts/SmartOrdering.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.HttpApi": {
+      "path": "src/SmartOrdering.HttpApi/SmartOrdering.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.HttpApi.Client": {
+      "path": "src/SmartOrdering.HttpApi.Client/SmartOrdering.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.Web": {
+      "path": "src/SmartOrdering.Web/SmartOrdering.Web.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.Web.Tests": {
+      "path": "test/SmartOrdering.Web.Tests/SmartOrdering.Web.Tests.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.EntityFrameworkCore.Tests": {
+      "path": "test/SmartOrdering.EntityFrameworkCore.Tests/SmartOrdering.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.EntityFrameworkCore": {
+      "path": "src/SmartOrdering.EntityFrameworkCore/SmartOrdering.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.TestBase": {
+      "path": "test/SmartOrdering.TestBase/SmartOrdering.TestBase.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.Domain.Tests": {
+      "path": "test/SmartOrdering.Domain.Tests/SmartOrdering.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/SmartOrdering.HttpApi.Client.ConsoleTestApp/SmartOrdering.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "SmartOrdering.DbMigrator": {
+      "path": "src/SmartOrdering.DbMigrator/SmartOrdering.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "SmartOrdering.Domain": {
+      "path": "src/SmartOrdering.Domain/SmartOrdering.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

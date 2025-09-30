@@ -1,0 +1,20 @@
+# Use ARM-based Node.js image compatible with M1 architecture
+FROM arm64v8/node:18
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy package manifests
+COPY package.json package-lock.json ./
+
+# Remove prebuilt native TensorFlow.js binaries to ensure rebuild
+RUN rm -rf node_modules/@tensorflow/tfjs-node/lib/napi-v8/
+
+# Install dependencies and rebuild TensorFlow.js bindings
+RUN npm install && npm rebuild @tensorflow/tfjs-node --build-from-source --verbose
+
+# Copy application source code
+COPY ./src ./src
+
+# Command to run the server
+CMD ["node", "./src/server.js"]

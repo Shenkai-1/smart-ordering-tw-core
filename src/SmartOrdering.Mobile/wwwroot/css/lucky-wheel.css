@@ -1,0 +1,38 @@
+
+
+/* Style for Spin Button */
+.lucky-draw-modal #spin_button {
+}
+
+/* Modal Styles */
+.lucky-draw-modal{
+
+}
+
+.lucky-draw-modal .modal-content {
+    background-image: url('/images/lucky-wheel/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+}
+
+/* Sets the background image for the wheel */
+.lucky-draw-modal .the-wheel
+{
+    background-image: url('/images/lucky-wheel/wheel_back.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.the-wheel #lucky-draw-canvas{
+    margin: 24px 0 20px;
+}
+
+/* Adjust canvas size based on screen size */
+@media screen and (max-width: 600px) {
+    .lucky-draw-modal .modal-content {
+        /*width: 90%;*/
+    }
+}
+

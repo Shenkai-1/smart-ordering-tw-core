@@ -1,0 +1,23 @@
+﻿<div class="container">
+<div class="toolbar-panel d-flex">
+    <div class="tabs scrollable">
+        <button class="tab px-4 active" data-category="all">All</button>   
+        
+        @foreach(var category in Model)
+        {
+            <button class="tab" data-category="@category.Id">   
+                <div class="d-flex flex-column align-content-center align-items-center">
+                @* <img src="@category.ImageUrl" alt="Category Image" style="height: 32px; width: 32px;" /> *@
+                <small>@category.Name</small>       
+                </div>
+            </button>
+        }
+    </div>
+
+    @* <div class="view-toggle"> *@
+    @*     <button id="view-toggle" data-view="grid" class="btn btn-default"> *@
+    @*         <i class="ti ti-layout-list"></i> <!-- Icon for Grid View --> *@
+    @*     </button> *@
+    @* </div> *@
+</div>     
+</div>

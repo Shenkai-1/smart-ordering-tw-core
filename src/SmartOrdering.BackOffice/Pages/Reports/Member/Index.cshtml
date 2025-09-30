@@ -1,0 +1,159 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Reports.Members.IndexModel;
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+	PageLayout.Content.Title = L["MemberReport"].Value;
+	PageLayout.Content.BreadCrumb.Add(L["Menu:MemberReport"].Value);
+	PageLayout.Content.MenuItemName = BackOfficeMenus.Report_MemberList;
+	var bundleName = GetType().FullName;
+}
+
+@section VendorStyles {
+	<abp-style-bundle name="@bundleName">
+		<abp-style src="/Pages/Reports/Member/Index.css" />
+	</abp-style-bundle>
+}
+
+
+@section PageScripts {
+	<abp-script-bundle name="@bundleName">
+		<abp-script src="/client-proxies/app-proxy.js" />
+		<abp-script src="/Pages/Reports/Member/Index.js" />
+	</abp-script-bundle>
+}
+
+@* ************** Content ************** *@
+<div class="report-page">
+	<div class="row g-6 mb-6">
+		@* Total @L["Members"] *@
+		<div class="col-sm-3 col-xl-3">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex align-items-start justify-content-between">
+						<div class="content-left">
+							<span class="text-heading">@L["Members"]</span>
+							<div class="d-flex align-items-center my-1">
+								<h4 class="mb-0 me-2" id="total-members">0</h4>
+								<p class="text-primary mb-0" id="total-members-percentage">(100%)</p>
+							</div>
+							<small class="mb-0">@L["Total"] @L["Members"]</small>
+						</div>
+						<div class="avatar">
+            <span class="avatar-initial rounded bg-label-primary">
+              <i class="ti ti-user ti-26px"></i>
+            </span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		@* Active @L["Members"] *@
+		<div class="col-sm-3 col-xl-3">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex align-items-start justify-content-between">
+						<div class="content-left">
+							<span class="text-heading">@L["ActiveMembers"]</span>
+							<div class="d-flex align-items-center my-1">
+								<h4 class="mb-0 me-2" id="total-active-members">0</h4>
+								<p class="text-primary mb-0" id="total-active-members-percentage">(100%)</p>
+							</div>
+							<small class="mb-0">@L["Active"] @L["Members"]</small>
+						</div>
+						<div class="avatar">
+            <span class="avatar-initial rounded bg-label-success">
+              <i class="ti ti-user-check ti-26px"></i>
+            </span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		@* FacialRegconition @L["Members"] *@
+		<div class="col-sm-3 col-xl-3">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex align-items-start justify-content-between">
+						<div class="content-left">
+							<span class="text-heading">@L["FacialRecognition"]</span>
+							<div class="d-flex align-items-center my-1">
+								<h4 class="mb-0 me-2" id="facial-recognition-members">0</h4>
+								<p class="text-success mb-0" id="facial-recognition-members-percentage">( +0% )</p>
+							</div>
+							<small class="mb-0">@L["RecentAnalytics"]</small>
+						</div>
+						<div class="avatar">
+            <span class="avatar-initial rounded bg-label-success">
+              <i class="ti ti-face-id ti-26px"></i>
+            </span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-3 col-xl-3">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex align-items-start justify-content-between">
+						<div class="content-left">
+							<span class="text-heading">@L["TotalBalance"]</span>
+							<div class="d-flex align-items-center my-1">
+								<h4 class="mb-0 me-2" id="total-wallet-balance">0</h4>
+								<p class="text-danger mb-0">PTS</p>
+							</div>
+							<small class="mb-0">@L["RecentAnalytics"]</small>
+						</div>
+						<div class="avatar">
+            <span class="avatar-initial rounded bg-label-danger">
+              <i class="ti ti-wallet ti-26px"></i>
+            </span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="app-memberlist">
+
+		<div class="row g-3">
+			<div class="card member-list-card p-0">
+				<div class="card-datatable table-responsive">
+					<table class="datatables-member-reportlist table table-bordered">
+						<thead>
+						<tr>
+							<th>@L["No."]</th>
+							<th>@L["ID"]</th>
+							<th>@L["Name"]</th>
+							<th>@L["Gender"]</th>
+							<th>@L["PhoneNumber"]</th>
+							<th>@L["FaceID"]</th>
+							<th>@L["RegistrationDate"]</th>
+							<!--TODO: Missing API to get member balance-->
+							<th>@L["EWalletBalance"]</th>
+						</tr>
+						</thead>
+						@* 	<tfoot> *@
+						@* 	<tr> *@
+						@* 		<th colspan="7" style="text-align:right; font-size:15px">@L["totalEWalletBalance"]:</th> *@
+						@* 		<th style="font-size:15px">	<h4 id="total-ewallet-balance"></h4></th> *@
+						@* 	</tr> *@
+						@* </tfoot>  *@
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,115 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Reports.SaleReport.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["SaleReport"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:Reports"].Value);
+    PageLayout.Content.MenuItemName = BackOfficeMenus.Reports;
+    var bundleName = GetType().FullName;
+}
+@* *@
+@* @section VendorStyles { *@
+@*     <!-- ABP and Vendor CSS --> *@
+@*     <link rel="stylesheet" href="~/libs/bootstrap-daterangepicker/daterangepicker.css"> *@
+@* } *@
+@* *@
+
+@section VendorScripts {
+    <!-- ABP and Vendor Scripts -->
+    @*  <script src="~/assets/vendor/libs/chartjs/chartjs.js"></script>  *@
+}
+
+@section PageStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/Pages/Reports/SaleReport/Index.css" />
+    </abp-style-bundle>
+}
+
+@section PageScripts {
+    <abp-script-bundle name="@bundleName">
+        <abp-script src="/client-proxies/app-proxy.js" />
+        <abp-script src="/Pages/Reports/SaleReport/Index.js" />
+    </abp-script-bundle>
+}
+<div class="invoice-preview">
+    <div class="card invoice-preview-card p-sm-12 p-6">
+        <div class="card-body invoice-preview-header rounded" style="background: #e0e0e0;">
+            <!-- Filters Section -->
+            <div class="row mb-4">
+        
+                <div class="col-md-4">
+                    <label class="form-label" for="sale-StartDate">@L["StartDate"]</label>
+                    <abp-date-picker placeholder="@L["Enter"] @L["StartDate"]"
+                                     time-picker="true"
+                                     readonly="true"
+                                     today-button-classes="btn-primary"
+                                     picker-id="sale-StartDate"
+                                     id="sale-StartDate"
+                                     name="saleStartDate" />
+
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="sale-EndDate">@L["EndDate"]</label>
+                    <abp-date-picker placeholder="@L["Enter"] @L["EndDate"]"
+                                     time-picker="true"
+                                     readonly="true"
+                                     today-button-classes="btn-primary"
+                                     picker-id="sale-EndDate"
+                                     id="sale-EndDate"
+                                     name="saleEndDate" />
+
+                </div>
+            </div>
+
+        </div>
+        <div class="card-body px-0">
+            <div class="row">
+                <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-6 mb-sm-0 mb-6">
+                    <h6 data-label="start-date">@L["StartDate"]:</h6>
+                    <h6 data-label="end-date">@L["EndDate"]:</h6>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive border border-bottom-0 border-top-0 rounded">
+            <table id="sale-list" class="datatables-sale-list table m-0 ">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        @*     <th>No. (編號)</th> *@
+                        <th>@L["OrderNo"]</th>
+                        <th>@L["StartDate"]</th>
+                        <th>@L["EndDate"]</th>
+                        @*  <th>Period (活動期間)</th> *@
+                        <th>@L["OrderAmount"]</th>
+                        <th>@L["AwardMemberID"]</th>
+                        @*                             <th>@L["CreationTime"]</th>
+                        <th>@L["LastModificationTime"]</th> *@
+                    </tr>
+                </thead>
+                <tfoot>
+                    <tr>
+                        <th colspan="5" style="text-align:right;">@L["Total"]:</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+
+                <tbody id="reportBody">
+                    <!-- Rows will be dynamically populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

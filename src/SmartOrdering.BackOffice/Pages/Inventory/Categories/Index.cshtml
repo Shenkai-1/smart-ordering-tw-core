@@ -1,0 +1,131 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Inventory.Categories.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["Category"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:Inventory"].Value);
+    PageLayout.Content.MenuItemName = BackOfficeMenus.Inventory_Categories;
+    var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/Pages/Inventory/Categories/Index.css" />
+    </abp-style-bundle>
+}
+
+@section PageScripts {
+    <abp-script-bundle name="@bundleName">
+        <abp-script src="/client-proxies/app-proxy.js" />
+        <abp-script src="/Pages/Inventory/Categories/Index.js" />
+    </abp-script-bundle>
+}
+
+<div class="app-category">
+    <!-- Category List Table -->
+    <div class="card">
+        @* <div class="card-header"> *@
+        @*     <h5 class="card-title">@L["Filter"]</h5> *@
+        @*     <div class="d-flex justify-content-between align-items-center row pt-4 gap-6 gap-md-0"> *@
+        @*         <div class="col-md-3 category_status"></div> *@
+        @*     </div>  *@
+        @* </div> *@
+        <div class="card-datatable table-responsive">
+            <table class="datatables-category-list table border-top">
+                <thead class="border-top">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    @* <th></th> *@
+                    <th>@L["Name"]</th>
+                    <th>@L["Priority"]</th>
+                    <th>@L["Status"]</th>
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppCategoryList"
+         aria-labelledby="offcanvasAppCategoryListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppCategoryListLabel" class="offcanvas-title">@L["Add"] @L["Category"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appCategoryListForm" onsubmit="return true">
+                <input type="hidden" id="category-id" name="id" />
+                <input type="hidden" id="category-concurrency-stamp" name="concurrencyStamp" />
+                <!-- Name -->
+                <div class="mb-6">
+                    <label class="form-label" for="category-name">@L["Name"]</label>
+                    <input type="text" class="form-control" id="category-name" placeholder="@L["Enter"] @L["Name"]"
+                           name="categoryName" aria-label="category name">
+                </div>        
+                <!-- Priority -->
+                <div class="mb-6">
+                    <label class="form-label" for="category-priority">@L["Priority"]</label>
+                    <input type="number" class="form-control" id="category-priority" placeholder="@L["Enter"] @L["Priority"]"
+                           name="categoryPriority" aria-label="category priority">
+                </div>
+                <!-- Icon -->
+                <div class="mb-6">
+                    <label class="form-label" for="category-icon">@L["Icon"]</label>
+                    <input type="text" class="form-control" id="category-icon" placeholder="@L["Enter"] @L["Icon"]"
+                           name="categoryIcon" aria-label="category icon">
+                </div>
+                <!-- Image --> 
+                <div class="mb-6">
+                    <label class="form-label" for="category-current-image">@L["Image"]</label>
+                    <img id="category-current-image" class="img-thumbnail mb-3 category-current-image d-none" src=""
+                         style="max-height: 128px; width: auto;"
+                         onerror="if (this.src !== '/images/misc/no-image-128.png') this.src='/images/misc/no-image-128.png';"
+                         alt="category image" />
+                    <input class="form-control" type="file" id="category-image"
+                           accept="image/*"
+                           name="categoryImage" aria-label="category image">
+                </div>
+                <!--< Status -->
+                <div class="mb-6">
+                    <label class="form-label" for="category-status">@L["Status"]</label>
+                    <select class="form-select" id="category-status" name="categoryStatus" aria-label="category status">
+                        <option value="" disabled selected>@L["Select"] @L["Status"]</option>
+                        <option value="1">@L["Active"]</option>
+                        <option value="0">@L["Inactive"]</option>
+                    </select>
+                    @* <label class="switch switch-square"> *@
+                    @*     <input type="checkbox" class="switch-input" /> *@
+                    @*     <span class="switch-toggle-slider"> *@
+                    @*         <span class="switch-on"></span> *@
+                    @*         <span class="switch-off"></span> *@
+                    @*     </span> *@
+                    @* </label> *@
+                </div>
+                
+                <!-- Submit and reset -->
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

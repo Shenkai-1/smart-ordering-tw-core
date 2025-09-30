@@ -1,0 +1,93 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.Reports.MaketingReport.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+
+    PageLayout.Content.Title = L["ReportMarketing"].Value;
+
+    PageLayout.Content.Title = L["ReportProduct"].Value;
+
+    PageLayout.Content.BreadCrumb.Add(L["Menu:Reports"].Value);
+    PageLayout.Content.MenuItemName = BackOfficeMenus.Reports;
+    var bundleName = GetType().FullName;
+}
+
+@section VendorStyles {
+    <link rel="stylesheet" href="/assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.dist.css" />
+    <link rel="stylesheet" href="/assets/vendor/libs/bootstrap-daterangepicker/bootstrap-daterangepicker.dist.css" />
+}
+
+@section PageStyles {
+<abp-style-bundle name="@bundleName-vendor">
+    <abp-style src="/Pages/Reports/Maketing/Index.css"/>
+</abp-style-bundle>
+}
+
+@section PageScripts {
+
+<abp-script-bundle name="@bundleName">
+    <abp-script src="/client-proxies/app-proxy.js"/>
+    <abp-script src="/Pages/Reports/Maketing/Index.js"/>
+</abp-script-bundle>
+}
+
+<div class="report-page">
+    <div class="card">
+        <div class="card-header border-bottom">
+            <h5 class="card-title mb-0">@L["Filters"]</h5>
+            <div class="d-flex justify-content-start align-items-center row pt-4 gap-4 gap-md-0">
+                <div class="col-md-3 mb-4">
+                    <label class="form-label">@L["Type"]</label>
+                    <div class="promotion-type-filter"></div>
+                </div>     
+                <div class="col-md-3 mb-4">
+                    <label class="form-label">@L["Name"]</label>
+                    <div class="promotion-name-filter"></div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <label class="form-label">@L["Status"]</label>
+                    <div class="promotion-status-filter"></div>
+                </div>
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <label class="form-label">@L["Period"]</label>
+                    <div class="input-group input-group-sm  input-daterange" id="bs-datepicker-daterange">
+                        <input type="text" id="dateRangePicker" placeholder="YYYY-MM-DD" class="form-control start-date-filter" />
+                        <span class="input-group-text">-</span>
+                        <input type="text" placeholder="YYYY-MM-DD" class="form-control end-date-filter" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-datatable table-responsive">
+            <table id="marketing-list" class="datatables-marketing-list table">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th>@L["Name"]</th>
+                    <th>@L["Period"]</th>
+                    <th>@L["AwardMemberId"]</th>
+                    <th>@L["Prize"]</th>
+                    <th>@L["Status"]</th>
+                    <th>@L["AwardDate"]</th>
+                    <th>@L["ClaimDate"]</th>
+                </tr>
+                </thead>
+                <tbody id="reportBody">
+                <!-- Rows will be dynamically populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

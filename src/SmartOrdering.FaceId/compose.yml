@@ -1,0 +1,31 @@
+services:
+  # face-detection:
+    # image: c.tsapp.dev/lexmanh/smartordering-face-detection
+    # build:
+      # context: .
+      # dockerfile: Dockerfile
+    # networks:
+      # - default
+    # ports:
+      # - "3000:3000"
+    # volumes:
+      # - face-data-uploads:/app/uploads:rw
+  
+  face-detection-gpu:
+    image: c.tsapp.dev/lexmanh/smartordering-face-detection
+    build:
+      context: .
+      dockerfile: Dockerfile-GPU
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all  # Make all GPUs available to the container
+    networks:
+      - default
+    ports:
+      - "3000:3000"
+    volumes:
+      - face-data-uploads:/app/uploads:rw
+
+# volumn uploads
+volumes:
+   face-data-uploads:

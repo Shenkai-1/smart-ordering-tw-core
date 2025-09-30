@@ -1,0 +1,13 @@
+﻿{
+  "applications": {
+    "SmartOrdering.Web": {
+      "type": "dotnet-project",
+      "launchUrl": "https://localhost:44387",
+      "path": "../../../src/SmartOrdering.Web/SmartOrdering.Web.csproj",
+      "kubernetesService": ".*-web$",
+      "execution": {
+        "order": 2
+      }
+    }
+  }
+}

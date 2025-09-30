@@ -1,0 +1,26 @@
+﻿FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+USER $APP_UID
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+ARG BUILD_CONFIGURATION=Release
+
+WORKDIR /src
+COPY ["smart-ordering-tw-backoffice/SmartOrdering.BackOffice/src/SmartOrdering.BackOffice/SmartOrdering.BackOffice.csproj", "src/smart-ordering-tw-backoffice/SmartOrdering.BackOffice/src/SmartOrdering.BackOffice/"]
+COPY ["smart-ordering-tw-core/src/src/SmartOrdering.HttpApi.Client/SmartOrdering.HttpApi.Client.csproj", "src/smart-ordering-tw-core/src/src/SmartOrdering.HttpApi.Client/"]
+
+RUN dotnet restore "src/smart-ordering-tw-backoffice/SmartOrdering.BackOffice/src/SmartOrdering.BackOffice/SmartOrdering.BackOffice.csproj"
+COPY . .
+WORKDIR "/src/smart-ordering-tw-backoffice/SmartOrdering.BackOffice/src/SmartOrdering.BackOffice"
+RUN dotnet build "SmartOrdering.BackOffice.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "SmartOrdering.BackOffice.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "SmartOrdering.BackOffice.dll"]

@@ -1,0 +1,30 @@
+@{
+  Layout = $"/Themes/Basic/Layouts/EmptyAbp.cshtml";
+  IgnoreSection("styles");
+  IgnoreSection("scripts");
+}  
+        
+@section VendorStyles
+{
+    @await RenderSectionAsync("VendorStyles", required: false)
+}
+
+@section PageStyles
+{
+    @await RenderSectionAsync("PageStyles", required: false)
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+}     
+
+@section PageScripts
+{
+    <script src="/client-proxies/app-proxy.js" asp-append-version="true"></script>
+    <script src="/js/app.js" asp-append-version="true"></script>
+    
+    @await RenderSectionAsync("PageScripts", required: false)
+}
+
+
+<div class="container-mobile">
+    @RenderBody() 
+</div>

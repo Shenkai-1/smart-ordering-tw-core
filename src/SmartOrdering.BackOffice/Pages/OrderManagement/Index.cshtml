@@ -1,0 +1,211 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.OrderManagement.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["Order"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:Orders"].Value);
+    PageLayout.Content.MenuItemName = BackOfficeMenus.OrderManagement_CurrentOrders;
+    var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/Pages/OrderManagement/Index.css" />
+    </abp-style-bundle>
+}
+
+@section PageScripts {
+    <abp-script-bundle name="@bundleName">
+        <abp-script src="/client-proxies/app-proxy.js" />
+        <abp-script src="/Pages/OrderManagement/Index.js" />
+    </abp-script-bundle>
+}
+
+<div class="app-order">
+    <!-- Order List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-order-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>@L["Number"]</th>
+                    <th>@L["Location"]</th>
+                    <th>@L["Type"]</th>
+                    <th>@L["TotalAmount"]</th>
+                    <th>@L["Status"]</th>
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppOrderList"
+         aria-labelledby="offcanvasAppOrderListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppOrderListLabel" class="offcanvas-title">@L["Add"] @L["Order"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appOrderListForm" onsubmit="return true">
+                <input type="hidden" id="order-id" name="id" />
+                <input type="hidden" id="order-concurrency-stamp" name="concurrencyStamp" />
+
+                <!-- Loop through the fields to render the form fields -->
+
+                <!-- Begin Number -->
+                <div class="mb-6">
+                    <label class="form-label" for="order-Number">@L["Number"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <!-- TODO: name:Number -> name:orderNumber -->
+                    <input type="number" class="form-control" id="order-Number" placeholder="@L["Enter"] @L["Number"]"
+                           name="orderNumber" aria-label="Number">
+
+                </div>
+                <!-- End Number -->
+
+                <!-- Begin Location -->
+                <div class="mb-6">
+                    <label class="form-label" for="order-Location">@L["Location"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <!-- TODO: name:Location -> name:orderLocation -->
+                    <select class="form-select select2" id="order-Location" name="orderLocation" aria-label="Location">
+                        <option value="" disabled selected>@L["Select"] @L["Location"]</option>
+                        <option value="1">@L["Table"]</option>
+                        <option value="0">@L["Kiosk"]</option>
+                    </select>
+
+                </div>
+                <!-- End Location -->
+
+                <!-- Begin Type -->
+                <div class="mb-6">
+                    <label class="form-label" for="order-Type">@L["Type"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <!-- TODO: name:Type -> name:orderType -->
+                    <select class="form-select select2" id="order-Type" name="orderType" aria-label="Type">
+                        <option value="" disabled selected>@L["Select"] @L["Type"]</option>
+                        <option value="0">@L["TakeAway"]</option>
+                        <option value="1">@L["DineIn"]</option>
+                    </select>
+
+                </div>
+                <!-- End Type -->
+
+                <!-- Begin TotalAmount -->
+                <div class="mb-6">
+                    <label class="form-label" for="order-TotalAmount">@L["TotalAmount"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <!-- TODO: name:TotalAmount -> name:orderTotalAmount -->
+                    <input type="number" class="form-control" id="order-TotalAmount"
+                           placeholder="@L["Enter"] @L["TotalAmount"]"
+                           name="orderTotalAmount" aria-label="TotalAmount">
+
+                </div>
+                <!-- End TotalAmount -->
+
+                <!-- Begin Status -->
+                <div class="mb-6">
+                    <label class="form-label" for="order-Status">@L["Status"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <!-- TODO: name:Status -> name:orderStatus -->
+                    <select class="form-select select2" id="order-Status" name="orderStatus" aria-label="Status">
+                        <option value="" disabled selected>@L["Select"] @L["Status"]</option>
+                        <option value="1">@L["New"]</option>
+                        <option value="0">@L["Paid"]</option>
+                        <option value="2">@L["Delivered"]</option>
+                        <option value="3">@L["Cancelled"]</option>
+                    </select>
+
+                </div>
+                <!-- End Status -->
+
+
+                <!-- Submit and reset -->
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal to show the order details -->
+<div class="modal fade" id="orderDetailsModal" 
+     tabindex="-1" aria-labelledby="orderDetailsModalLabel"  
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-slide modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Modal Body -->
+            <div class="modal-body" id="modalOrderDetailBody">
+
+            </div>
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="cancel-order-button">@L["Cancel"] @L["Order"]</button>
+                @* <button type="button" class="btn btn-outline-warning" disabled>Other Action</button> *@
+                @* <button type="button" class="btn btn-outline-info" disabled>Receipt</button> *@
+                @* <button type="button" class="btn btn-outline-primary" disabled>Pay</button> *@
+                @* <button type="button" class="btn btn-outline-success" >Delivery</button> *@
+            </div>
+        </div>
+    </div>
+</div>      
+
+<!-- Recipe Modal -->
+<div class="modal fade" id="order-receipt-modal" tabindex="-1" aria-labelledby="order-receipt-modal-label">
+    <div class="modal-dialog modal-dialog-slide modal-dialog-end">
+        <div class="modal-content">
+            <div class="modal-body" id="order-receipt-content">
+                <!-- Order information -->
+                <div id="order-receipt-info"></div>
+
+                <!-- EWallet information -->
+                <div id="order-receipt-ewallet"></div>
+
+                <!-- Promotion information -->
+                <div id="order-receipt-promotion"></div>        
+          
+                <!-- Virtual Awards information -->
+                <div id="order-receipt-virtual-award"></div>
+          
+                <!-- Lucky Draw information -->
+                <div id="order-receipt-lucky-draw"></div>
+          
+            </div>
+            <div class="modal-footer border-top pt-5">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>    

@@ -1,0 +1,39 @@
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Blockquote
+@model Guid
+
+<div class="modal fade lucky-draw-modal" id="lucky-draw-modal" tabindex="-1" aria-labelledby="lucky-draw-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+        <div class="modal-content">
+            <div class="modal-header border-none bg-gradient-warning">
+                <div class="d-flex">
+                    <img src="/images/logo/haha/logo.png" alt="HAHA" class="w-25"/>
+                    <h5 class="modal-title text-black display-6 text-uppercase m-auto ms-7" id="order-receipt-modal-label">
+                    Lucky Draw
+                    </h5> 
+                </div>
+            </div>
+            <div class="modal-body" id="lucky-draw-content" style="min-width: 200px;">
+                <input type="hidden" id="lucky-draw-id" value="@Model" />
+                <div class="d-flex flex-column align-items-center justify-content-center p-1">
+                    <div class="w-100 text-center my-6">
+                        <h4 class="display-5">Click <b>Play</b> to start spinning</h4>
+                    </div>
+
+                    <div class="the-wheel w-100" align="center" valign="middle" style="max-width: 391px; min-width: 180px;">
+                        <canvas id="lucky-draw-canvas" width="390" height="390" data-responsiveMinWidth="180"
+                                data-responsiveScaleHeight="true">
+                            <p style="color: white" align="center">Sorry, your browser doesn't support canvas.
+                                Please try another.</p>
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer flex-column p-5 border-none">
+                <button type="button" class="btn btn-success w-100 m-0 p-5 display-6 text-uppercase" id="lucky-draw-spin-button">
+                    PLAY
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

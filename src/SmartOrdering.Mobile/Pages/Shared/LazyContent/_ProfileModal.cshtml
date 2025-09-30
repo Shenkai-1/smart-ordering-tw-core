@@ -1,0 +1,44 @@
+@* @Model dynamic *@
+
+<div class="modal fade profile-modal" id="profile-modal" tabindex="-1" aria-labelledby="profile-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end w-75" style="position: absolute; top: 0; right: 0;">
+        <div class="modal-content">
+            <div class="modal-header border-none bg-none">
+                @* <h5 class="modal-title text-white" id="profile-modal-label">Profile</h5> *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="profile-content">
+                <!-- Vertical Menu -->
+                
+                <div class="user-info"></div>
+                                 
+                <div class="card mb-1 bg-white">
+                    <div class="card-body">
+                        <div class="e-wallet"></div>
+                        <div class="change-passcode"></div>
+                    </div>
+                </div>       
+                <div class="wallet-actions d-flex flex-column g-1"></div>
+                <div class="card mb-1 bg-white">
+                    <div class="card-body p-0">
+                        <div class="promotions"></div>
+                    </div>
+                </div>
+                <div class="card mb-1 bg-white">
+                    <div class="card-body p-0">
+                        <div class="virtual-awards"></div>
+                    </div>
+                </div>
+                <div class="card mb-1 bg-white">
+                    <div class="card-body p-0">
+                        <div class="lucky-draws"></div>
+                    </div>
+                </div>
+            </div>         
+            <div class="modal-footer">
+                <button class="btn btn-label-primary" data-bs-dismiss="modal" aria-label="Close">Back</button>
+                <button id="profile-logout-button" class="btn btn-warning" type="button"><i class="ti ti-logout"></i> Logout</button>
+            </div>
+        </div>
+    </div>
+</div>

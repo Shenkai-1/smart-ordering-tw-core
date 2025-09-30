@@ -1,0 +1,16 @@
+/**
+ * Academy Course courseContent
+ */
+.stick-top {
+  position: sticky;
+  bottom: 0;
+  top: 10px;
+}
+.stick-top.course-content-fixed {
+  top: 80px;
+}
+
+.accordion-button::after {
+  margin-top: 1rem;
+}
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInZlbmRvci9zY3NzL3BhZ2VzL2FwcC1hY2FkZW15LWRldGFpbHMuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtBQUFBO0FBQUE7QUFRQTtFQUNFO0VBQ0E7RUFDQTs7QUFDQTtFQUNFOzs7QUFHSjtFQUNFIiwiZmlsZSI6InZlbmRvci9zY3NzL3BhZ2VzL2FwcC1hY2FkZW15LWRldGFpbHMuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBBY2FkZW15IENvdXJzZSBjb3Vyc2VDb250ZW50XG4gKi9cblxuQHVzZSAnLi4vLi4vc2Nzcy9fYm9vdHN0cmFwLWV4dGVuZGVkL2luY2x1ZGUnIGFzIGxpZ2h0O1xuQHVzZSAnLi4vLi4vc2Nzcy9fYm9vdHN0cmFwLWV4dGVuZGVkL2luY2x1ZGUtZGFyaycgYXMgZGFyaztcbkBpbXBvcnQgJy4uLy4uL3Njc3MvX2N1c3RvbS12YXJpYWJsZXMvbGlicyc7XG5cbi5zdGljay10b3Age1xuICBwb3NpdGlvbjogc3RpY2t5O1xuICBib3R0b206IDA7XG4gIHRvcDogY2FsYygxMHB4KTtcbiAgJi5jb3Vyc2UtY29udGVudC1maXhlZCB7XG4gICAgdG9wOiBjYWxjKDcwcHggKyAxMHB4KTtcbiAgfVxufVxuLmFjY29yZGlvbi1idXR0b246OmFmdGVyIHtcbiAgbWFyZ2luLXRvcDogMXJlbTtcbn1cbiJdfQ== */

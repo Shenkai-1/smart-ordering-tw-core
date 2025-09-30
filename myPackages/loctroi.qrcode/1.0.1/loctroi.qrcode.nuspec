@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LocTroi.QrCode</id>
+    <version>1.0.1</version>
+    <title>Thư viện QrCode Lộc Trời</title>
+    <authors>Lê Xuân Mạnh</authors>
+    <description>Package Description</description>
+    <copyright>Loc Troi Group</copyright>
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="SkiaSharp" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.QrCode" version="0.6.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net7.0">
+        <dependency id="SkiaSharp" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.QrCode" version="0.6.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="SkiaSharp" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="2.88.3" exclude="Build,Analyzers" />
+        <dependency id="SkiaSharp.QrCode" version="0.6.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

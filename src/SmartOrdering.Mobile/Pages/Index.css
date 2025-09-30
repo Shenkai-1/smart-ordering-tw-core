@@ -1,0 +1,21 @@
+.container-mobile {
+    width: 100%;
+    max-width: 100%; /* Ensure it doesn't exceed the screen width */
+    padding: 16px;   /* Add some padding for breathing room */
+    margin: 0 auto;  /* Center content, if needed */
+    box-sizing: border-box; /* Include padding and border in width */
+}
+
+@media (min-width: 768px) {
+    .container-mobile {
+        max-width: 600px; /* Limit container width on tablets and larger */
+        padding: 20px;    /* Slightly increase padding */
+    }
+}
+
+@media (min-width: 1024px) {
+    .container-mobile {
+        max-width: 800px; /* Wider container for larger screens */
+        padding: 24px;
+    }
+}

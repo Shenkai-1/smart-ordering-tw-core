@@ -1,0 +1,113 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.TableManagement.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+PageLayout.Content.Title = L["Table"].Value;
+PageLayout.Content.BreadCrumb.Add(L["Menu:Tables"].Value);
+PageLayout.Content.MenuItemName = BackOfficeMenus.TableManagement;
+var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+<abp-style-bundle name="@bundleName-vendor">
+    <abp-style src="/Pages/TableManagement/Index.css"/>
+</abp-style-bundle>
+}
+
+@section PageScripts {
+<abp-script-bundle name="@bundleName">
+    <abp-script src="/client-proxies/app-proxy.js"/>
+    <abp-script src="/Pages/TableManagement/Index.js"/>
+</abp-script-bundle>
+}
+
+<div class="app-table">
+    <!-- Table List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-table-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <!-- Loop through the fields to render the table header -->
+                    <th>@L["Code"]</th>
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppTableList"
+         aria-labelledby="offcanvasAppTableListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppTableListLabel" class="offcanvas-title">@L["Add"] @L["Table"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appTableListForm" onsubmit="return true">
+                <input type="hidden" id="table-id" name="id"/>
+                <input type="hidden" id="table-concurrency-stamp" name="concurrencyStamp"/>
+
+                <!-- Loop through the fields to render the form fields -->
+
+                <!-- Begin Code -->
+                <div class="mb-6">
+                    <label class="form-label" for="table-Code">@L["Code"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="table-Code" placeholder="@L["Enter"] @L["Code"]"
+                           name="tableCode" aria-label="Code">
+
+                </div>
+                <!-- End Code -->
+
+
+                <!-- Submit and reset -->
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>     
+
+<!-- QrCode Modal -->
+<div class="modal fade animate__animated fadeIn show" id="qrCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel"
+     aria-hidden="true">
+    <div id="qrCodeModalDialog" class="modal-dialog modal-sm modal-dialog-slide modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title w-100 text-center" id="qrCodeModalLabel">@L["QrCode"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Modal Body -->
+            <div class="modal-body text-center" id="qrCodeModalBody">
+            </div>
+            <!-- Modal Footer -->
+            <div class="modal-footer m-auto">
+                <button type="button" class="btn btn-outline-primary print" id="qrCodePrint">@L["Print"]</button>
+            </div>
+        </div>
+    </div>
+</div>

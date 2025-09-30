@@ -1,0 +1,1 @@
+html,body{background:#fff !important}body>:not(.invoice-print){display:none !important}.invoice-print{min-width:768px !important;font-size:15px !important}.invoice-print svg{fill:rgb(109.4,106.6,119.2) !important}.invoice-print *{color:rgb(109.4,106.6,119.2) !important}.dark-style .invoice-print th{color:#fff !important}

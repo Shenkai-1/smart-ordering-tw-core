@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "cat_image": "product-1.png",
+      "categories": "Main",
+      "category_detail": "Main food",
+      "total_products": 1947
+    },
+    {
+      "id": 2,
+      "cat_image": "product-2.png",
+      "categories": "Finger Food",
+      "category_detail": "Finger Food",
+      "total_products": 7283
+    },
+    {
+      "id": 3,
+      "cat_image": "product-3.png",
+      "categories": "Drinks",
+      "category_detail": "Drinks",
+      "total_products": 2954
+    },
+    {
+      "id": 4,
+      "cat_image": "product-4.png",
+      "categories": "Soup",
+      "category_detail": "Soup",
+      "total_products": 4940
+    },
+    {
+      "id": 5,
+      "cat_image": "product-5.png",
+      "categories": "Others",
+      "category_detail": "Others",
+      "total_products": 4665
+    }
+  ]
+}

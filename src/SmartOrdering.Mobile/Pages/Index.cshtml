@@ -1,0 +1,303 @@
+﻿@page
+@inject IPageLayout PageLayout
+@inject IHtmlLocalizer<MobileResource> L
+@inject ICurrentUser CurrentUser
+@inject ICategoryAppService CategoryAppService
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using SmartOrdering.Categories
+@using SmartOrdering.Mobile.Components.CategoryList
+@using SmartOrdering.Mobile.Components.Navigation
+@using SmartOrdering.Mobile.Components.ProductList
+@using SmartOrdering.Mobile.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Blockquote
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Volo.Abp.Users
+@model SmartOrdering.Mobile.Pages.IndexModel
+@{
+  ViewBag.PageTitle = L["Home"];
+}
+
+@section styles {
+  <abp-style src="/Pages/Index.css"/>
+}
+
+<div class="container-inner">
+  <header id="header">
+    <div class="banner">
+      <img id="banner-slider" src="/images/banner/0.jpg" alt="Smart Ordering">    
+      <div class="container logo-overlay">
+        <img src="/images/logo/haha/logo.png" alt="HAHA"  style="width:15%; height:auto; min-width:60px;"/>
+      </div>
+    </div>
+  </header>
+       
+  <div id="toolbar">
+    @(await Component.InvokeAsync<CategoryListViewComponent>())
+  </div>        
+  
+  <main class="scrollable ordering-menu-container" id="ordering-menu-container">
+    @(await Component.InvokeAsync<ProductListViewComponent>())
+  </main>
+
+  <footer id="footer">
+    @(await Component.InvokeAsync<NavigationViewComponent>())
+  </footer>
+
+</div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade" id="product-detail-modal" tabindex="-1" aria-labelledby="product-detail-modal-label">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          @* <h5 class="modal-title" id="product-detail-modal-label">Product Details</h5> *@
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="product-detail-content">
+            <!-- Product details will be dynamically inserted here -->
+          </div>
+          <!-- Quantity input with increment and decrement buttons with label -->
+          <div class="mb-3 d-flex justify-content-between align-items-center">
+            <label for="quantity" class="form-label me-3">Quantity:</label>
+            <div class="input-group w-50" style="">
+              <button class="btn btn-outline-danger decrement" type="button" id="decrement-quantity">-</button>
+              <input readonly type="number" class="form-control quantity" id="quantity" value="1" min="1" max="10"
+                     style="font-size: 1.25rem; padding: 0 !important; text-align: center;">
+              <button class="btn btn-outline-success increment" type="button" id="increment-quantity">+</button>
+            </div>
+          </div>
+          <!-- Notes input -->
+          <div class="mb-3">
+            <label for="notes" class="form-label">Notes for the chef:</label>
+            <textarea class="form-control notes" id="notes" rows="3"></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          @* <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button> *@
+          <button type="button" class="btn btn-success add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Cart Modal (Slides in from the right) -->
+  <div class="modal fade" id="cart-modal" tabindex="-1" aria-labelledby="cartModalLabel">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          @*         <div class="banner" style="height: auto; width: 100%; overflow: hidden;"> *@
+          @*           <img src="/img/haha-images/banner.png" *@
+          @*                style="width: 100%; border-top-right-radius: var(--bs-modal-inner-border-radius); *@
+          @*                       border-top-left-radius: var(--bs-modal-inner-border-radius);" *@
+          @*                alt="Smart POS"> *@
+          @*         </div> *@
+
+          <h5 class="modal-title text-uppercase display-4" id="cartModalLabel">Your Cart</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+
+          <!-- Cart Items List -->
+          <div id="cart-items-list">
+            <!-- Cart items will be dynamically inserted here -->
+          </div>
+        </div>
+
+        <!-- Modal Footer with Separate Lines -->
+        <div class="modal-footer flex-column">
+          <div class="w-100 px-5 rounded mb-2">
+            <!-- Total Price Section -->
+            <div class="d-flex justify-content-between align-items-center pt-3" style="bottom: 0;">
+              <h5 class="mb-0">Total:</h5>
+              <h5 class="mb-0 display-6 text-primary" id="cart-total-price">NT$ 0</h5>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3" style="bottom: 0;">
+              <h6 class="mb-0">Remaining Points:</h6>
+              <h5 class="mb-0 text-success" id="cart-ewallet-balance">0 points</h5>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="d-flex justify-content-end w-100">
+            <button type="button" class="btn btn-outline-primary me-2" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" id="checkout-btn">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal fade" id="order-confirmation-modal" tabindex="-1" aria-labelledby="order-confirmation-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h6 class="modal-title display-6 text-uppercase" id="order-confirmation-modal-label">Order Confirmation</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Order Items List -->
+          <div id="order-items-list">
+            <!-- Dynamically filled with cart items -->
+          </div>
+
+          <!-- Total Price -->
+          <div class="mt-3 d-flex justify-content-between">
+            <h5>Total</h5>
+            <h5 id="order-total-price" class="text-success display-5">NT$ 0</h5>
+          </div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirm-order-btn">Confirm Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Face Verification Modal -->
+  <div class="modal fade" id="face-verification-modal" tabindex="-1" aria-labelledby="face-verification-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+      <div class="modal-content bg-black">
+        @* <div class="modal-header"> *@
+        @*   <h5 class="modal-title display-5 text-uppercase text-white text-center" id="face-verification-modal-label"> *@
+        @*     Identity Verification</h5> *@
+        @* </div> *@
+        <div class="modal-body d-flex align-content-center align-items-center m-auto">
+          <div class="video-container border border-white rounded-circle">
+            <video id="video" autoplay muted></video>
+            <canvas id="overlay" class="overlay-canvas"></canvas>
+          </div>
+        </div>
+        <div class="modal-footer mt-10 button-container d-flex flex-column align-items-center w-100 border-none">
+          <button type="button"
+                  class="btn btn-success m-0 mb-2 w-100 h-px-52 d-flex justify-content-center align-items-center"
+                  id="face-verification-button">Verify
+          </button>
+          <button type="button"
+                  class="btn btn-light m-0 w-100 h-px-52 d-flex justify-content-center align-items-center"
+                  id="face-verification-cancel-button">Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Verification Modal -->
+  <div class="modal fade" id="pin-verification-modal" tabindex="-1" aria-labelledby="pin-verification-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+      <div class="modal-content bg-black">
+        @* <div class="modal-header"> *@
+        @*   <h5 class="modal-title display-5 text-uppercase text-white text-center" id="pin-verification-modal-label"> *@
+        @*     Identity Verification</h5> *@
+        @* </div> *@
+        <div class="modal-body d-flex align-content-center align-items-center m-auto">
+          <div class="input-group w-100">
+            <input type="password" class="form-control text-center" id="pin-verification-input" placeholder="Enter your PIN"
+                   aria-label="Enter your PIN"
+                   inputmode="numeric" pattern="[0-9]*"
+                   aria-describedby="pin-verification-button">
+          </div>
+        </div>
+        <div class="modal-footer mt-10 button-container d-flex flex-column align-items-center w-100 border-none">
+          <button type="button"
+                  class="btn btn-success m-0 mb-2 w-100 h-px-52 d-flex justify-content-center align-items-center"
+                  id="pin-verification-button">Verify
+          </button>
+          <button type="button"
+                  class="btn btn-light m-0 w-100 h-px-52 d-flex justify-content-center align-items-center"
+                  id="pin-verification-cancel-button">Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Modal -->
+  <div class="modal fade" id="order-receipt-modal" tabindex="-1" aria-labelledby="order-receipt-modal-label">
+    <div class="modal-dialog modal-fullscreen modal-dialog-slide modal-dialog-end">
+      <div class="modal-content">
+        <div class="modal-header border-bottom bg-gradient-success">                   
+          <div class="d-flex">                        
+            <img src="/images/logo/haha/logo.png" alt="HAHA" class="w-25"/>
+            <h5 class="modal-title text-black display-6 text-uppercase m-auto ms-7" id="order-receipt-modal-label">Order Confirmation</h5>
+          </div>
+          </div>
+        <div class="modal-body" id="order-receipt-content">
+          <!-- Order information -->
+          <div id="order-receipt-info"></div>
+
+          <!-- EWallet information -->
+          <div id="order-receipt-ewallet"></div>
+
+          <!-- Promotion information -->
+          <div id="order-receipt-promotion"></div>        
+          
+          <!-- Virtual Awards information -->
+          <div id="order-receipt-virtual-award"></div>
+          
+          <!-- Lucky Draw information -->
+          <div id="order-receipt-lucky-draw"></div>
+          
+        </div>
+        <div class="modal-footer flex-column p-1">
+          <button type="button" class="btn btn-warning w-100 m-0 p-5" id="order-receipt-confirm-button">
+            <h1 class="display-6 text-uppercase m-0 p-0">Confirm</h1>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>        
+  
+  <!-- lazy loading modals -->
+  <div id="lazyLuckyDraw"></div>
+  <div id="lazyProfileModal"></div>
+  
+  
+
+@section PageStyles {
+  <environment include="Development">
+    <link rel="stylesheet" href="/css/lucky-wheel.css" asp-append-version="true">
+    <link rel="stylesheet" href="/css/profile.css" asp-append-version="true">
+    <link rel="stylesheet" href="/css/menu.css" asp-append-version="true">
+  </environment>
+  <environment exclude="Development">
+    <link rel="stylesheet" href="/css/lucky-wheel.css" asp-append-version="true">
+    <link rel="stylesheet" href="/css/profile.css" asp-append-version="true">
+    <link rel="stylesheet" href="/css/menu.dist.css" asp-append-version="true">
+  </environment>
+}
+
+
+@section PageScripts
+{
+  <environment include="Development">
+    <script src="/libs/face-api/face-api.js" asp-append-version="true"></script>
+    <script src="/js/face-api.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/win-wheel.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/gsap.js" asp-append-version="true"></script>
+    <script src="/libs/canvas-confetti/confetti.browser.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/lucky-wheel.js" asp-append-version="true"></script>
+    <script src="/js/profile.js" asp-append-version="true"></script>
+    
+    <script src="/js/menu.js" asp-append-version="true"></script>
+  </environment>   
+  
+  <environment exclude="Development">
+    <script src="/libs/face-api/face-api.js" asp-append-version="true"></script>
+    <script src="/js/face-api.dist.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/win-wheel/min.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/gsap.js" asp-append-version="true"></script>
+    <script src="/libs/canvas-confetti/confetti.browser.js" asp-append-version="true"></script>
+    <script src="/js/lucky-wheel/lucky-wheel.js" asp-append-version="true"></script>
+    <script src="/js/profile.js" asp-append-version="true"></script>
+    
+    <script src="/js/menu.dist.js" asp-append-version="true"></script>
+  </environment>
+}

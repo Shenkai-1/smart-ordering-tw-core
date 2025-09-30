@@ -1,0 +1,12 @@
+/**
+ * This file is used to provide the styles for the Index page of the Categories component.
+ * The styles are scoped to the Index page of the Categories component.
+ */
+
+body {
+    /*background-color: #f8f9fa;*/
+}
+
+div:where(.swal2-container) {
+    z-index: 1160 !important;
+}

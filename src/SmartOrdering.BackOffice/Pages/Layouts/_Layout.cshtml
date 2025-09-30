@@ -1,0 +1,110 @@
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@{                  
+    Layout = $"/Themes/Basic/Layouts/Application.cshtml";
+    var bundleName = GetType().FullName;
+}
+
+@section VendorStyles {
+    <abp-style-bundle name="@bundleName-vendor">
+        <abp-style src="/libs/abp/core/abp.css"/>
+        <abp-style src="/libs/toastr/toastr.min.css"/>
+        <abp-script src="/libs/sweetalert2/sweetalert2.css"></abp-script>
+        @* <abp-style src="/libs/select2/css/select2.min.css"/> *@
+        <abp-style src="/libs/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css"/>
+        <abp-style src="/libs/datatables.net-bs5/css/dataTables.bootstrap5.css"/>
+        <abp-style src="/libs/bootstrap-datepicker/bootstrap-datepicker.min.css"/>
+        <abp-style src="/libs/bootstrap-daterangepicker/daterangepicker.css"/>
+        <abp-style src="/libs/abp/aspnetcore-mvc-ui-theme-shared/datatables/datatables-styles.css"/>
+        <abp-style src="/libs/abp/aspnetcore-mvc-ui-theme-shared/date-range-picker/date-range-picker-styles.css"/>
+        <abp-style src="/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css"/>
+        <abp-style src="/assets/vendor/libs/select2/select2.dist.css"/>
+        <abp-style src="/assets/vendor/libs/@@form-validation/form-validation.dist.css"/>
+        <abp-style src="/assets/vendor/libs/quill/typography.dist.css"/>
+        <abp-style src="/assets/vendor/libs/quill/katex.dist.css"/>
+        <abp-style src="/assets/vendor/libs/quill/editor.dist.css"/>
+    </abp-style-bundle>   
+    
+    @await RenderSectionAsync("VendorStyles", required: false)
+
+}
+
+@section VendorScripts {
+    <abp-script-bundle name="@bundleName-vendor">
+        <abp-script src="/libs/jquery-validation/jquery.validate.js"></abp-script>
+        <abp-script src="/libs/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></abp-script>
+        <abp-script src="/libs/jquery-form/jquery.form.min.js"></abp-script>
+        <abp-script src="/libs/select2/js/select2.min.js"></abp-script>
+        <abp-script src="/libs/datatables.net/js/jquery.dataTables.js"></abp-script>
+        <abp-script src="/libs/datatables.net-bs5/js/dataTables.bootstrap5.js"></abp-script>
+        <abp-script src="/libs/sweetalert2/sweetalert2.all.min.js"></abp-script>
+        <abp-script src="/libs/toastr/toastr.min.js"></abp-script>
+        <abp-script src="/libs/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"></abp-script>
+        <abp-script src="/libs/luxon/luxon.min.js"></abp-script>
+        <abp-script src="/libs/abp/luxon/abp.luxon.js"></abp-script>
+        <abp-script src="/libs/timeago/jquery.timeago.js"></abp-script>
+        <abp-script src="/libs/moment/moment.min.js"></abp-script>
+        <abp-script src="/libs/bootstrap-datepicker/bootstrap-datepicker.min.js"></abp-script>
+        <abp-script src="/libs/bootstrap-daterangepicker/daterangepicker.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/ui-extensions.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/jquery/jquery-extensions.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/jquery-form/jquery-form-extensions.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/jquery/widget-manager.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/bootstrap/dom-event-handlers.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/bootstrap/modal-manager.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/datatables/datatables-extensions.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/sweetalert2/abp-sweetalert2.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/toastr/abp-toastr.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/date-range-picker/date-range-picker-extensions.js"></abp-script>
+        <abp-script src="/libs/abp/aspnetcore-mvc-ui-theme-shared/authentication-state/authentication-state-listener.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/moment/moment.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></abp-script>
+        @* <abp-script src="/assets/vendor/libs/select2/select2.dist.js"></abp-script> *@
+        <abp-script src="/assets/vendor/libs/@@form-validation/popular.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/@@form-validation/bootstrap5.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/@@form-validation/auto-focus.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/quill/katex.dist.js"></abp-script>
+        <abp-script src="/assets/vendor/libs/quill/quill.dist.js"></abp-script>
+        <abp-script src="/utils/app.js"></abp-script>
+        <abp-script src="/utils/app-setting.js"></abp-script>
+    </abp-script-bundle>                                 
+    
+    @await RenderSectionAsync("VendorScripts", required: false)
+}
+                 
+@section PageStyles {
+    @await RenderSectionAsync("PageStyles", required: false)
+}                    
+
+@section PageScripts {
+    @await RenderSectionAsync("PageScripts", required: false)
+}
+
+@section scripts {
+    @await RenderSectionAsync("scripts", required: false)     
+                
+    <!-- Handle active menu items with submenus -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Select all parent menu items with submenus
+            const parentMenus = document.querySelectorAll("li.menu-item");
+
+            parentMenus.forEach(parent => {
+                // Check if any child submenu item has the 'active' class
+                const hasActiveSubmenu = parent.querySelector("ul.menu-sub .menu-item.active");
+                if (hasActiveSubmenu) {
+                    parent.classList.add("open");
+                }
+            });
+        });
+    </script>
+}    
+
+@section styles {                     
+    
+    
+    @await RenderSectionAsync("styles", required: false)
+}             
+
+@RenderBody()

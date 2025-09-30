@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SmartOrdering</RootNamespace>
+    <AssemblyName>SmartOrdering.Domain</AssemblyName>
+    <OutputType>Library</OutputType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <Version Condition=" '$(VersionSuffix)' != '' ">$(VersionPrefix).1-$(VersionSuffix)</Version>
+    <Version Condition=" '$(VersionSuffix)' == '' ">$(VersionPrefix)</Version>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartOrdering.Domain.Shared\SmartOrdering.Domain.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FaceONNX" Version="4.0.3.2" />
+    <PackageReference Include="Volo.Abp.Emailing" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.Caching" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.Json.Newtonsoft" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.Domain.Identity" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.BackgroundJobs.Domain" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.AuditLogging.Domain" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Domain" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Domain" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.BlobStoring.Database.Domain" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.IdentityServer.Domain" Version="9.0.1" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.Domain.IdentityServer" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Identity\" />
+  </ItemGroup>
+
+</Project>

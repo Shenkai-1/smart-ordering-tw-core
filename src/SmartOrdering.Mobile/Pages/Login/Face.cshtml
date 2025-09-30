@@ -1,0 +1,84 @@
+@page
+@model SmartOrdering.Mobile.Pages.Login.FaceLoginModel;
+
+<div class="authentication-wrapper">
+  @* <div class="logo mb-6"> *@
+  @*   <img src="/assets/img/branding/haha-logo.png" alt="Logo" width="164" class="border-none rounded-4 shadow" /> *@
+  @*   <!-- Logo Icon --> *@
+  @* </div> *@
+
+  @* <p id="status" class="status">Initializing camera...</p> *@
+
+  <!-- Add buttons for recognize and register -->
+  <div class="button-container d-flex flex-column align-items-center w-100 p-10">
+    <div class="video-container border border-white rounded-circle">
+      <video id="video" autoplay muted></video>
+      @* <canvas id="overlay"></canvas> *@
+    </div>
+
+    <form id="formAuthentication" class="d-flex justify-content-center w-100 mb-4 mt-10 " method="POST">
+      <button id="recognizeButton" disabled
+              class="btn btn-primary mb-2 w-75 h-px-52 d-flex justify-content-center align-items-center">
+        <i class="ti ti-face-id me-2"></i>
+        <span id="recognizeButtonSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status"
+              aria-hidden="true"></span>
+        <span class="text">Recognize you</span>
+      </button>
+    </form>
+
+    <p class="message d-none"><em>@Model.ErrorMessage</em></p>
+
+
+    <button class="mt-1 btn btn-outline-primary btn-pin-login h-px-52 w-75">
+      <i class="ti ti-key me-2"></i> Use Passcode
+    </button>
+    <p class="text-center mt-5 text-dark">
+      <span>New on our platform?</span>
+      <a asp-page="/Register/Index">
+        <span>Create an account</span>
+      </a>
+    </p>
+  </div>
+</div>
+
+@section PageStyles {
+  <environment include="Development">
+    <link rel="stylesheet" href="/css/face-login.css" asp-append-version="true"/>
+  </environment>
+  <environment exclude="Development">
+    <link rel="stylesheet" href="/css/face-login.dist.css" asp-append-version="true"/>
+  </environment>
+}
+
+@section PageScripts {
+
+  <environment include="Development">
+    <script src="/client-proxies/app-proxy.js" asp-append-version="true"></script>
+
+    <script src="/libs/face-api/face-api.js" asp-append-version="true"></script>
+    <script src="/js/face-api.js" asp-append-version="true"></script>
+    <script src="/js/face-login.js" asp-append-version="true"></script>
+  </environment>
+  <environment exclude="Development">
+    <script src="/client-proxies/app-proxy.js" asp-append-version="true"></script>
+    <script src="/libs/face-api/face-api.js" asp-append-version="true"></script>
+    <script src="/js/face-api.dist.js" asp-append-version="true"></script>
+    <script src="/js/face-login.dist.js" asp-append-version="true"></script>
+  </environment>
+
+  <script>
+    $(document).ready(function () {
+      // find passcode login button
+      const passcodeLoginButton = $(".btn-pin-login");
+      // add click event to the button
+      passcodeLoginButton.on("click", function () {
+
+        // get return url from query string
+        const returnUrl = window.location.search.replace("?", "").split("=")[1];
+
+        // redirect to passcode login page
+        window.location.href = "/Login/Passcode" + (returnUrl ? "?returnUrl=" + returnUrl : "");
+      });
+    });
+  </script>
+}

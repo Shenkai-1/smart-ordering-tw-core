@@ -1,0 +1,107 @@
+@using Microsoft.AspNetCore.Http
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Bundling
+@using Manh.AspNetCore.Mvc.UI.Theme.Basic.Themes.Basic.Components.MainNavbar
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Components.LayoutHook
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Volo.Abp.AspNetCore.Mvc.UI.Theming
+@using Volo.Abp.AspNetCore.Mvc.UI.Widgets.Components.WidgetStyles
+@using Volo.Abp.Localization
+@using Volo.Abp.Ui.Branding
+@using Volo.Abp.Ui.LayoutHooks
+@inject IBrandingProvider BrandingProvider
+@inject IPageLayout PageLayout
+@{
+  Layout = null;
+  var containerClass = ViewBag.FluidLayout == true ? "container-fluid" : "container"; //TODO: Better and type-safe options
+
+  var pageTitle = ViewBag.Title == null ? BrandingProvider.AppName : ViewBag.Title; //TODO: Discard to get from Title
+
+  if (PageLayout.Content.Title != null)
+  {
+    if (!string.IsNullOrWhiteSpace(pageTitle))
+    {
+      pageTitle = " | " + pageTitle;
+    }
+
+    pageTitle = PageLayout.Content.Title + pageTitle;
+  }
+
+  var rtl = CultureHelper.IsRtl ? "rtl" : string.Empty;
+}
+
+@inject IHttpContextAccessor httpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en"
+      class='light-style @(ViewData["navbarType"] is string navbarType ? navbarType : "") @(ViewData["menuFixed"] is string menuFixed ? menuFixed : "") @(ViewData["menuCollapsed"] is string menuCollapsed ? menuCollapsed : "") @(ViewData["contentType"] is string contentType ? contentType : "") @(ViewData["footerFixed"] is string footerFixed ? footerFixed : "") @(ViewData["customizerHidden"] is string customizerHidden ? customizerHidden : "")'
+      dir="ltr"
+      data-theme="theme-default"   
+      data-template="vertical-menu-template"
+      data-assets-path='@((httpContextAccessor.HttpContext?.Request.PathBase ?? "") + "/")'
+>
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>@pageTitle</title>
+  <meta name="description" content=""/>
+  <link rel="icon" type="image/x-icon" href="~/assets/img/branding/haha-logo.png"/>
+  @if (ViewBag.Description != null)
+  {
+    <meta name="description" content="@ViewBag.Description"/>
+  }
+
+  @await Component.InvokeAsync(typeof(WidgetStylesViewComponent))
+
+  <!-- Core Styles -->
+  @await Html.PartialAsync($"/Themes/Basic/Layouts/Sections/_Styles.cshtml")
+
+  <!-- Vendor Styles -->
+  @await RenderSectionAsync("VendorStyles", required: false)
+
+  <!-- Page Styles -->
+  @await RenderSectionAsync("PageStyles", required: false)
+
+  <!-- Additional Styles -->
+  @await RenderSectionAsync("styles", false)
+
+  <!-- Include Scripts for customizer, helper, analytics, config -->
+  @await Html.PartialAsync($"/Themes/Basic/Layouts/Sections/_ScriptsIncludes.cshtml")
+
+  @await Component.InvokeLayoutHookAsync(LayoutHooks.Head.Last, StandardLayouts.Empty)
+</head>
+
+<body>
+@await Component.InvokeLayoutHookAsync(LayoutHooks.Body.First, StandardLayouts.Application)
+
+@await Component.InvokeLayoutHookAsync(LayoutHooks.PageContent.First, StandardLayouts.Application)
+@RenderBody()
+@await Component.InvokeLayoutHookAsync(LayoutHooks.PageContent.Last, StandardLayouts.Application)
+<!--/ Layout Content -->
+
+<!-- Core Scripts -->
+@await Html.PartialAsync($"/Themes/Basic/Layouts/Sections/_Scripts.cshtml")
+
+<script src="~/Abp/ApplicationLocalizationScript?cultureName=@CultureInfo.CurrentUICulture.Name"></script>
+<script src="~/Abp/ApplicationConfigurationScript"></script>
+<script src="~/Abp/ServiceProxyScript"></script>
+
+<!-- Vendor Scripts -->
+@await RenderSectionAsync("VendorScripts", required: false)
+
+<!-- Main Scripts -->
+<script src="~/assets/js/main.js"></script>
+
+<!-- Page Scripts-->
+@await RenderSectionAsync("PageScripts", required: false)
+
+<!-- Additional Scripts -->
+@await RenderSectionAsync("scripts", false)
+
+@await Component.InvokeLayoutHookAsync(LayoutHooks.Body.Last, StandardLayouts.Application)
+</body>
+
+</html>

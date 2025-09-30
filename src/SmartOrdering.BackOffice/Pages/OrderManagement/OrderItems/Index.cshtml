@@ -1,0 +1,169 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@* @using SmartOrdering.BackOffice.Localization *@
+@using SmartOrdering.BackOffice.Menus
+@using SmartOrdering.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Alert
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Table
+@using Volo.Abp.AspNetCore.Mvc.UI.Bundling.TagHelpers
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@model SmartOrdering.BackOffice.Pages.OrderManagement.OrderItems.IndexModel
+@inject IHtmlLocalizer<SmartOrderingResource> LSO
+@inject IHtmlLocalizer<BackOfficeResource> L
+@inject IAuthorizationService Authorization
+@inject IPageLayout PageLayout
+@{
+PageLayout.Content.Title = L["OrderItem"].Value;
+PageLayout.Content.BreadCrumb.Add(L["Menu:OrderItems"].Value);
+PageLayout.Content.MenuItemName = BackOfficeMenus.OrderManagement_CurrentOrders;
+var bundleName = GetType().FullName;
+}
+
+@section PageStyles {
+<abp-style-bundle name="@bundleName-vendor">
+    <abp-style src="/Pages/OrderManagement/OrderItems/Index.css"/>
+</abp-style-bundle>
+}
+
+@section PageScripts {
+<abp-script-bundle name="@bundleName">
+    <abp-script src="/client-proxies/app-proxy.js"/>
+    <abp-script src="/Pages/OrderManagement/OrderItems/Index.js"/>
+</abp-script-bundle>
+}
+
+<div class="app-orderitem">
+    <!-- OrderItem List Table -->
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-orderitem-list table border-top">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <!-- Loop through the fields to render the table header -->
+
+                    <th>@L["Order"]</th>
+
+
+                    <th>@L["OrderId"]</th>
+
+
+                    <th>@L["Product"]</th>
+
+
+                    <th>@L["ProductId"]</th>
+
+
+                    <th>@L["Quantity"]</th>
+
+
+                    <th>@L["Price"]</th>
+
+
+                    <th>@L["CreationTime"]</th>
+                    <th>@L["LastModificationTime"]</th>
+                    <th class="text-lg-center">@L["Actions"]</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <!-- Offcanvas to add new object -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="offcanvasAppOrderItemList"
+         aria-labelledby="offcanvasAppOrderItemListLabel">
+        <!-- Offcanvas Header -->
+        <div class="offcanvas-header py-6">
+            <h5 id="offcanvasAppOrderItemListLabel" class="offcanvas-title">@L["Add"] @L["OrderItem"]</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- Offcanvas Body -->
+        <div class="offcanvas-body border-top">
+            <form class="pt-0" id="appOrderItemListForm" onsubmit="return true">
+                <input type="hidden" id="orderitem-id" name="id"/>
+                <input type="hidden" id="orderitem-concurrency-stamp" name="concurrencyStamp"/>
+
+                <!-- Loop through the fields to render the form fields -->
+
+                <!-- Begin Order -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-Order">@L["Order"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="orderitem-Order" placeholder="@L["Enter"] @L["Order"]"
+                           name="Order" aria-label="Order">
+
+                </div>
+                <!-- End Order -->
+
+                <!-- Begin OrderId -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-OrderId">@L["OrderId"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="orderitem-OrderId"
+                           placeholder="@L["Enter"] @L["OrderId"]"
+                           name="OrderId" aria-label="OrderId">
+
+                </div>
+                <!-- End OrderId -->
+
+                <!-- Begin Product -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-Product">@L["Product"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="orderitem-Product"
+                           placeholder="@L["Enter"] @L["Product"]"
+                           name="Product" aria-label="Product">
+
+                </div>
+                <!-- End Product -->
+
+                <!-- Begin ProductId -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-ProductId">@L["ProductId"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="text" class="form-control" id="orderitem-ProductId"
+                           placeholder="@L["Enter"] @L["ProductId"]"
+                           name="ProductId" aria-label="ProductId">
+
+                </div>
+                <!-- End ProductId -->
+
+                <!-- Begin Quantity -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-Quantity">@L["Quantity"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="number" class="form-control" id="orderitem-Quantity"
+                           placeholder="@L["Enter"] @L["Quantity"]"
+                           name="Quantity" aria-label="Quantity">
+
+                </div>
+                <!-- End Quantity -->
+
+                <!-- Begin Price -->
+                <div class="mb-6">
+                    <label class="form-label" for="orderitem-Price">@L["Price"]</label>
+                    <!-- Render the input type based on the field type -->
+
+                    <input type="number" class="form-control" id="orderitem-Price" placeholder="@L["Enter"] @L["Price"]"
+                           name="Price" aria-label="Price">
+
+                </div>
+                <!-- End Price -->
+
+
+                <!-- Submit and reset -->
+                <div class="mb-6">
+                    <button type="submit" class="btn btn-success me-sm-3 me-1 data-submit">@L["Save"]</button>
+                    <button type="reset" class="btn btn-label-danger" data-bs-dismiss="offcanvas">@L["Cancel"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
